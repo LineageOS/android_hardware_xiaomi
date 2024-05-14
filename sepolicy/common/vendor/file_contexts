@@ -1,3 +1,6 @@
+# Accessories
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.accessories-service\.xiaomi                          u:object_r:hal_lineage_accessories_default_exec:s0
+
 # Biometrics
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint(@2\.3)?-service\.xiaomi    u:object_r:hal_fingerprint_default_exec:s0
 
