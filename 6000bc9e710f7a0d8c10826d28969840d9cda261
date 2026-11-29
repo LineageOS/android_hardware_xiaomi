@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a19faca2_ae8430da",
+        "filename": "packages/RemoteButtons/src/org/lineageos/remotebuttons/PairingPromptReceiver.kt",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-11-29T23:53:11Z",
+      "side": 1,
+      "message": "This is an okay-ish situation. Worse than that would be ADB enabled with authorization keys revoked and no way to fallback to host mode. 😛",
+      "range": {
+        "startLine": 29,
+        "startChar": 83,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "6000bc9e710f7a0d8c10826d28969840d9cda261",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
