@@ -8,12 +8,13 @@ package org.lineageos.remotebuttons.settings
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import org.lineageos.remotebuttons.SetupWizardActivity
 
 /**
  * The paired Bluetooth LE devices already checked, and the remotes among them that can be
  * programmed with infrared codes; some Xiaomi remotes only have Bluetooth. Keeps the matching TV
- * Settings entry enabled while there is one: TV Settings hides an entry while its provider cannot
- * be resolved.
+ * Settings entry and setup wizard step enabled while there is one: TV Settings hides an entry while
+ * its provider cannot be resolved, and the setup wizards skip disabled steps.
  */
 object RemoteRegistry {
     private const val PREFS = "remote_presence"
@@ -21,7 +22,8 @@ object RemoteRegistry {
     private const val KEY_IR_REMOTES = "ir_remotes"
 
     // Shown for remotes with infrared only
-    private val IR_COMPONENTS: List<Class<*>> = listOf(IrSliceProvider::class.java)
+    private val IR_COMPONENTS: List<Class<*>> =
+        listOf(IrSliceProvider::class.java, SetupWizardActivity::class.java)
 
     fun devices(context: Context): Set<String> = get(context, KEY_DEVICES)
 
