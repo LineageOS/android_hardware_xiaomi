@@ -6,5 +6,6 @@
 <permissions>
     <privapp-permissions package="org.lineageos.remotebuttons">
         <permission name="android.permission.MODIFY_AUDIO_SETTINGS_PRIVILEGED" />
+        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
     </privapp-permissions>
 </permissions>
