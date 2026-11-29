@@ -39,6 +39,8 @@ private constructor(private val gatt: BluetoothGatt, private val events: Channel
 
         data class Write(val status: Int) : Event
 
+        data class Read(val value: ByteArray, val status: Int) : Event
+
         data class ReliableDone(val status: Int) : Event
     }
 
@@ -77,6 +79,14 @@ private constructor(private val gatt: BluetoothGatt, private val events: Channel
         check(started == BluetoothGatt.GATT_SUCCESS) { "writeCharacteristic refused: $started" }
         val result = await<Event.Write>()
         check(result.status == BluetoothGatt.GATT_SUCCESS) { "write failed: ${result.status}" }
+    }
+
+    /** Reads [characteristic], waiting for its value. */
+    suspend fun read(characteristic: BluetoothGattCharacteristic): ByteArray {
+        check(gatt.readCharacteristic(characteristic)) { "readCharacteristic refused" }
+        val result = await<Event.Read>()
+        check(result.status == BluetoothGatt.GATT_SUCCESS) { "read failed: ${result.status}" }
+        return result.value
     }
 
     /** Writes [chunks] as one reliable-write transaction. */
@@ -138,6 +148,15 @@ private constructor(private val gatt: BluetoothGatt, private val events: Channel
                         status: Int,
                     ) {
                         events.trySend(Event.Write(status))
+                    }
+
+                    override fun onCharacteristicRead(
+                        gatt: BluetoothGatt,
+                        characteristic: BluetoothGattCharacteristic,
+                        value: ByteArray,
+                        status: Int,
+                    ) {
+                        events.trySend(Event.Read(value, status))
                     }
 
                     override fun onReliableWriteCompleted(gatt: BluetoothGatt, status: Int) {

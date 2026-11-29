@@ -78,6 +78,16 @@ class XiaomiRemoteProgrammer : RemoteProgrammer {
         val KEY_CHAR: UUID = UUID.fromString("0000b005-0000-1000-8000-00805f9b34fb")
         val PARAM_CHAR: UUID = UUID.fromString("0000c001-0000-1000-8000-00805f9b34fb")
 
+        /**
+         * Whether [session]'s remote can be programmed: some Xiaomi remotes have no infrared, and
+         * then lack this service, like the stock firmware checks.
+         */
+        fun supports(session: GattSession): Boolean {
+            val service = session.service(SERVICE) ?: return false
+            return service.getCharacteristic(KEY_CHAR) != null &&
+                service.getCharacteristic(PARAM_CHAR) != null
+        }
+
         private const val MTU = 160
         private const val TYPE_PARAM = 0
         private val KEY_ORDER =
