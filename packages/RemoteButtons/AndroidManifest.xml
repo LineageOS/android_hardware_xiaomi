@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS_PRIVILEGED" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Lets Google's setup wizard run our partner hook -->
+    <uses-permission android:name="com.android.setupwizard.permission.SETUP" />
 
     <uses-feature
         android:name="android.hardware.bluetooth_le"
@@ -33,6 +35,24 @@
             android:name=".MainActivity"
             android:exported="false"
             android:launchMode="singleTask" />
+
+        <!-- Setup wizard step. Enabled while a Xiaomi remote with infrared is paired, see
+             RemoteRegistry. -->
+        <activity
+            android:name=".SetupWizardActivity"
+            android:enabled="false"
+            android:exported="true">
+            <!-- Google's setup wizard runs these near the end of setup -->
+            <intent-filter android:priority="4">
+                <action android:name="com.android.setupwizard.action.HOOK_END" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <!-- LineageOS setup wizard's device specific step -->
+            <intent-filter>
+                <action android:name="org.lineageos.settings.device.SUW_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
 
         <!-- TV Settings > Remotes & Accessories > Set up remote buttons. Enabled while a Xiaomi
              remote with infrared is paired, see RemoteRegistry. -->

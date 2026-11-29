@@ -9,6 +9,12 @@
     <string name="settings_title">Set up remote buttons</string>
     <string name="permission_needed">Bluetooth permission is needed to program the remote.</string>
 
+    <!-- Setup wizard step, offered while setting up the device -->
+    <string name="setup_prompt_title">Control your TV with this remote</string>
+    <string name="setup_prompt_description">The remote can turn your TV, soundbar or receiver on and off and change its volume using infrared. You can also do this later in Settings &gt; Remotes &amp; Accessories.</string>
+    <string name="setup_prompt_set_up">Set up now</string>
+    <string name="setup_prompt_skip">Skip</string>
+
     <!-- Start screen. %1$s: brand and code set, e.g. "Samsung (12)" -->
     <string name="welcome_description">The remote can turn your TV, soundbar or receiver on and off and change its volume using infrared.</string>
     <string name="status_configured">Set up for %1$s.</string>
