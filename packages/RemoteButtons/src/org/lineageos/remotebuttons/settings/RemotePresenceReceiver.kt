@@ -17,11 +17,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.lineageos.remotebuttons.remote.GattSession
+import org.lineageos.remotebuttons.remote.xiaomi.XiaomiRemoteInfo
 import org.lineageos.remotebuttons.remote.xiaomi.XiaomiRemoteProgrammer
 
 /**
  * Keeps [RemoteRegistry] up to date: a Bluetooth LE device is checked for the infrared service the
- * first time it connects, and remembered until it is unpaired.
+ * first time it connects, and remembered until it is unpaired. A Xiaomi remote's firmware version
+ * is published then too, see [XiaomiRemoteInfo].
  *
  * Bond state changes are not delivered to manifest receivers, but unpairing first disconnects the
  * device, so remembered devices that are no longer bonded are dropped shortly after a disconnect.
@@ -74,6 +76,7 @@ class RemotePresenceReceiver : BroadcastReceiver() {
                         device.address,
                         XiaomiRemoteProgrammer.supports(session),
                     )
+                    XiaomiRemoteInfo.publish(session, device)
                 }
             }
             .onFailure { Log.w(TAG, "Cannot check ${device.address}", it) }
