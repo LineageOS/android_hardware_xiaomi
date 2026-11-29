@@ -5,6 +5,7 @@
 -->
 <permissions>
     <privapp-permissions package="org.lineageos.remotebuttons">
+        <permission name="android.permission.BLUETOOTH_PRIVILEGED" />
         <permission name="android.permission.MODIFY_AUDIO_SETTINGS_PRIVILEGED" />
     </privapp-permissions>
 </permissions>
