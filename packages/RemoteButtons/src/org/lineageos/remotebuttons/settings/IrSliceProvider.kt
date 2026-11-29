@@ -24,6 +24,7 @@ import org.lineageos.remotebuttons.repository.SetupRepository
  *
  * TV Settings shows the entry when its `bluetooth_ir_entry_slice_uri` string points at this
  * provider (set with a resource overlay in the device tree) and renders these slices in its panels.
+ * The provider is only enabled while a Xiaomi remote with infrared is paired, see [RemoteRegistry].
  * TV Settings holds WRITE_SECURE_SETTINGS, so it is granted access without a prompt.
  */
 class IrSliceProvider : SliceProvider(Manifest.permission.WRITE_SECURE_SETTINGS) {

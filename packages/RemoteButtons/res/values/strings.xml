@@ -9,6 +9,18 @@
     <string name="settings_title">Set up remote buttons</string>
     <string name="permission_needed">Bluetooth permission is needed to program the remote.</string>
 
+    <!-- Remote information page in TV Settings > Remotes & Accessories > Remote control settings. %1$d in remote_battery_level: battery charge in percent -->
+    <string name="remote_title">Remote control</string>
+    <string name="remote_reading">Reading the remote…</string>
+    <string name="remote_unavailable">Remote not reachable</string>
+    <string name="remote_unavailable_summary">Press a button on the remote to wake it up, then open this page again.</string>
+    <string name="remote_model">Model</string>
+    <string name="remote_firmware">Firmware version</string>
+    <string name="remote_battery">Battery</string>
+    <string name="remote_battery_level">%1$d%%</string>
+    <string name="remote_address">Bluetooth address</string>
+    <string name="remote_unknown">Unknown</string>
+
     <!-- Start screen. %1$s: brand and code set, e.g. "Samsung (12)" -->
     <string name="welcome_description">The remote can turn your TV, soundbar or receiver on and off and change its volume using infrared.</string>
     <string name="status_configured">Set up for %1$s.</string>
