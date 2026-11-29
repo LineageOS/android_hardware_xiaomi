@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd095085_e68eefbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-11-29T11:59:32Z",
+      "side": 1,
+      "message": "Move the uevent listener to `vendor.lineage.accessories-support-ndk-defaults`",
+      "revId": "bcd3b12927ed3f3a1f1efe6817fc190199275649",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
