@@ -24,6 +24,30 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e430b37_ac8da0ac",
+        "filename": "aidl/accessories/SysfsPoller.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 26349
+      },
+      "writtenOn": "2026-11-30T11:25:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "302144e4_071dd17c",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "a97d0855f082abe2236f81800d9036960757d241",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "215daad6_15473c80",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-11-30T09:31:56Z",
       "side": 1,
       "message": "fd not closed",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 18
+      },
+      "revId": "a97d0855f082abe2236f81800d9036960757d241",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "285a0075_225f8727",
+        "filename": "aidl/accessories/SysfsPoller.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 26349
+      },
+      "writtenOn": "2026-11-30T11:25:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "215daad6_15473c80",
       "range": {
         "startLine": 62,
         "startChar": 12,
