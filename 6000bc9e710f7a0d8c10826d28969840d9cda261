@@ -22,6 +22,30 @@
       },
       "revId": "6000bc9e710f7a0d8c10826d28969840d9cda261",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9183eebc_7dcd19bd",
+        "filename": "packages/RemoteButtons/src/org/lineageos/remotebuttons/PairingPromptReceiver.kt",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 38503
+      },
+      "writtenOn": "2026-11-30T09:09:27Z",
+      "side": 1,
+      "message": "Yes, coming back from that needs a system reset, and recovery mode need to be triggered by dnl on early boot, or a full dnl reflash.",
+      "parentUuid": "a19faca2_ae8430da",
+      "range": {
+        "startLine": 29,
+        "startChar": 83,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "6000bc9e710f7a0d8c10826d28969840d9cda261",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
