@@ -88,11 +88,17 @@ class PairingPromptReceiver : BroadcastReceiver() {
             val device = inputManager.getInputDevice(id) ?: return@any false
             device.isExternal &&
                 !device.isVirtual &&
+                !isGoogleVirtualRemote(device) &&
                 (device.supportsSource(InputDevice.SOURCE_DPAD) ||
                     device.supportsSource(InputDevice.SOURCE_MOUSE) ||
                     device.keyboardType == InputDevice.KEYBOARD_TYPE_ALPHABETIC)
         }
     }
+
+    // Created by Google's TV remote service for the phone app remote, whether or not a phone is
+    // connected, and marked as external by its idc file.
+    private fun isGoogleVirtualRemote(device: InputDevice): Boolean =
+        device.vendorId == GOOGLE_VENDOR_ID && device.productId == VIRTUAL_REMOTE_PRODUCT_ID
 
     private fun prompt(context: Context) {
         Log.i(TAG, "No remote left, opening the pairing screen")
@@ -120,6 +126,9 @@ class PairingPromptReceiver : BroadcastReceiver() {
 
         val HID: ParcelUuid = ParcelUuid.fromString("00001124-0000-1000-8000-00805f9b34fb")
         val HOGP: ParcelUuid = ParcelUuid.fromString("00001812-0000-1000-8000-00805f9b34fb")
+
+        const val GOOGLE_VENDOR_ID = 0x18d1
+        const val VIRTUAL_REMOTE_PRODUCT_ID = 0x0100
 
         const val BOOT_WAIT_MS = 20_000L
         const val POLL_MS = 1_000L
