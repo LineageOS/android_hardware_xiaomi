@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">دکمه‌های کنترل از راه دور</string>
+    <string name="settings_title">تنظیم دکمه‌های کنترل از راه دور</string>
+    <string name="permission_needed">برای برنامه‌ریزی کنترل، به مجوز بلوتوث نیاز است.</string>
+    <string name="welcome_description">این کنترل از راه دور می‌تواند با استفاده از مادون قرمز، تلویزیون، ساندبار یا گیرنده شما را روشن و خاموش کند و صدای آن‌ها را تغییر دهد.</string>
+    <string name="status_configured">راه‌اندازی برای %1$s.</string>
+    <string name="status_not_configured">هنوز چیزی راه‌اندازی نشده است.</string>
+    <string name="action_set_up">راه‌اندازی</string>
+    <string name="action_clear">راه‌اندازی شفاف</string>
+    <string name="notice_title">با این کنترل، تلویزیون خود را مدیریت کنید</string>
+    <string name="notice_description">کدها یکی‌یکی امتحان خواهند شد. در حین هر بار امتحان کردن، موسیقی پخش می‌شود تا بتوانید بشنوید که آیا کنترل از راه دور، میزان صدا را تغییر می‌دهد یا خیر. اطمینان حاصل کنید که صدا قطع نباشد.</string>
+    <string name="device_type_title">کنترل از راه دور باید چه چیزی را کنترل کند؟</string>
+    <string name="device_type_tv">فقط تلویزیونم</string>
+    <string name="device_type_soundbar">یک ساندبار</string>
+    <string name="device_type_receiver">یک گیرنده</string>
+    <string name="brand_title_tv">تلویزیون شما چه برندی است؟</string>
+    <string name="brand_title_soundbar">ساندبار شما چه برندی است؟</string>
+    <string name="brand_title_receiver">گیرنده‌تان از چه برندی است؟</string>
+    <string name="pairing_programming">در حال ارسال کدها به دستگاه از راه دور…</string>
+    <string name="pairing_title">دکمه‌های تنظیم صدا را امتحان کنید</string>
+    <string name="pairing_description">کنترل از راه دور را به سمت دستگاه خود بگیرید و دکمه Vol+ یا Vol- را فشار دهید. آیا صدای موسیقی تغییر می‌کند؟</string>
+    <string name="pairing_attempt">مجموعه کد %1$d از %2$d</string>
+    <string name="pairing_error_title">نتوانستم کنترل را برنامه‌ریزی کنم</string>
+    <string name="pairing_error_description">مطمئن شوید که کنترل از راه دور جفت شده و در نزدیکی قرار دارد. (%1$s)</string>
+    <string name="code_set_item">مجموعه کد %1$d</string>
+    <string name="action_yes">بله</string>
+    <string name="action_no">نه، بعدی را امتحان کن</string>
+    <string name="action_choose_code_set">یک مجموعه کد انتخاب کنید</string>
+    <string name="action_try_again">دوباره امتحان کنید</string>
+    <string name="action_skip">از این مجموعه کد صرف‌نظر کنید</string>
+    <string name="action_other_brand">برند دیگری انتخاب کنید</string>
+    <string name="done_title">ریموت اکنون %1$s شما را کنترل می‌کند</string>
+    <string name="done_description">دکمه‌های روشن/خاموش و تنظیم صدا، فرمان‌های مادون قرمز ارسال می‌کنند.</string>
+    <string name="failed_title">هیچ مجموعه کد %1$s کار نکرد</string>
+    <string name="failed_description">می‌توانید دوباره آن‌ها را امتحان کنید یا برند دیگری را انتخاب نمایید؛ چرا که برخی دستگاه‌ها با نام‌های گوناگونی به فروش می‌رسند.</string>
+    <string name="clear_title">تنظیمات مادون قرمز کنترل از‌راه‌دور پاک شود؟</string>
+    <string name="clear_description">کدهای مادون قرمز را از کنترل از راه دور حذف می‌کند، از جمله کدهایی که توسط برنامه‌های دیگر تنظیم شده‌اند. تا زمانی که کنترل مجدداً تنظیم نشود، دیگر قادر به کنترل دستگاه شما نخواهد بود.</string>
+    <string name="clear_done">تنظیمات از راه دور پاک شد</string>
+    <string name="clear_failed">به ریموت دسترسی نداشتم</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Fjernkontrollknappar</string>
+    <string name="settings_title">Set opp fjernkontrollknappar</string>
+    <string name="permission_needed">Du treng Bluetooth-løyve for å programmera fjernkontrollen.</string>
+    <string name="welcome_description">Fjernkontrollen kan slå TV-en, lydplanken eller mottakaren på og av og endra volumet med infraraude signal.</string>
+    <string name="status_configured">Set opp for %1$s.</string>
+    <string name="status_not_configured">Ingenting sett opp enno.</string>
+    <string name="action_set_up">Set opp</string>
+    <string name="action_clear">Fjern oppsett</string>
+    <string name="notice_title">Styr TV-en med denne fjernkontrollen</string>
+    <string name="notice_description">Kodane vert prøvde ein etter ein. Det spelar musikk for kvar kode som vert prøvd, så du kan høyra om fjernkontrollen endrar volumet. Pass på at lyden ikkje er dempa.</string>
+    <string name="device_type_title">Kva skal fjernkontrollen styra?</string>
+    <string name="device_type_tv">Berre TV-en</string>
+    <string name="device_type_soundbar">Ein lydplanke</string>
+    <string name="device_type_receiver">Ein mottakar</string>
+    <string name="brand_title_tv">Kva merke er TV-en?</string>
+    <string name="brand_title_soundbar">Kva merke er lydplanken?</string>
+    <string name="brand_title_receiver">Kva merke er mottakaren?</string>
+    <string name="pairing_programming">Sender kodar til fjernkontrollen …</string>
+    <string name="pairing_title">Prøv volumknappane</string>
+    <string name="pairing_description">Peik med fjernkontrollen mot eininga og trykk Vol+ eller Vol-. Endrar volumet på musikken seg?</string>
+    <string name="pairing_attempt">Kodesett %1$d av %2$d</string>
+    <string name="pairing_error_title">Klarte ikkje programmera fjernkontrollen</string>
+    <string name="pairing_error_description">Sjå til at fjernkontrollen er para og i nærleiken. (%1$s)</string>
+    <string name="code_set_item">Kodesett %1$d</string>
+    <string name="action_yes">Ja</string>
+    <string name="action_no">Nei, prøv neste</string>
+    <string name="action_choose_code_set">Vel kodesett</string>
+    <string name="action_try_again">Prøv på nytt</string>
+    <string name="action_skip">Hopp over dette kodesettet</string>
+    <string name="action_other_brand">Vel eit anna merke</string>
+    <string name="done_title">Fjernkontrollen styrer no %1$s</string>
+    <string name="done_description">Straum- og volumknappane sender infraraude kommandoar.</string>
+    <string name="failed_title">Ikkje noko kodesett for %1$s verka</string>
+    <string name="failed_description">Du kan prøva dei på nytt, eller velja eit anna merke: nokre einingar vert selde under fleire namn.</string>
+    <string name="clear_title">Fjerna IR-oppsettet på fjernkontrollen?</string>
+    <string name="clear_description">Dette fjernar dei infraraude kodane frå fjernkontrollen, òg kodar som andre appar har sett opp. Fjernkontrollen sluttar å styra eininga til han vert sett opp på nytt.</string>
+    <string name="clear_done">Fjernkontrolloppsettet er fjerna</string>
+    <string name="clear_failed">Fekk ikkje kontakt med fjernkontrollen</string>
+</resources>

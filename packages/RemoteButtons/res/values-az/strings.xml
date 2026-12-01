@@ -11,7 +11,7 @@
     <string name="status_configured">%1$s üçün qur.</string>
     <string name="status_not_configured">Hələ heç nə qurulmayıb.</string>
     <string name="action_set_up">Qur</string>
-    <string name="action_clear">Təmiz quraşdırma</string>
+    <string name="action_clear">Qurulumu təmizlə</string>
     <string name="notice_title">TV-nizi bu pultla idarə edin</string>
     <string name="notice_description">Kodlar tək-tək sınanacaq. Hər cəhd zamanı musiqi oxudulur ki, pultun səs həcmini dəyişdirib-dəyişdirmədiyini eşidə biləsiniz. Səsin tam kəsilmədiyinə əmin olun.</string>
     <string name="device_type_title">Pult nə edir?</string>
@@ -38,8 +38,8 @@
     <string name="done_description">Güc və həcm düymələri infraqırmızı əmrlər göndərir.</string>
     <string name="failed_title">Heç bir %1$s kod dəsti işləmədi</string>
     <string name="failed_description">Onları yenidən sınaya və ya başqa bir marka seçə bilərsiniz: bəzi cihazlar bir neçə ad altında satılır</string>
-    <string name="clear_title">Pultun infraqırmızı quraşdırması təmizlənsin?</string>
+    <string name="clear_title">Pultun infraqırmızı qurulumu təmizlənsin?</string>
     <string name="clear_description">Pultdan infraqırmızı kodları, o cümlədən digər tətbiqlər tərəfindən qurulmuş kodları silir. Pult yenidən qurulana qədər cihazınızı idarə etməyi dayandıracaq.</string>
-    <string name="clear_done">Pult quraşdırması təmizləndi</string>
+    <string name="clear_done">Pult qurulumu təmizləndi</string>
     <string name="clear_failed">Pult əlçatan deyil</string>
 </resources>

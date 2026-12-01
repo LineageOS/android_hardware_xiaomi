@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">遥控器</string>
+    <string name="settings_title">设置遥控器</string>
+    <string name="permission_needed">需要蓝牙权限来设置遥控器</string>
+    <string name="welcome_description">遥控器可以使用红外线开关你的电视、回音壁或功放，并改变其音量。</string>
+    <string name="status_configured">为%1$s配置</string>
+    <string name="status_not_configured">未进行任何设置。</string>
+    <string name="action_set_up">设置</string>
+    <string name="action_clear">清除</string>
+    <string name="notice_title">使用此遥控器来控制电视</string>
+    <string name="notice_description">系统将逐一尝试不同的编码。每次尝试时都会播放音乐，以便您听出遥控器是否成功改变了音量。请确保设备未静音。</string>
+    <string name="device_type_title">遥控器会控制什么设备？</string>
+    <string name="device_type_tv">仅电视</string>
+    <string name="device_type_soundbar">一个回音壁</string>
+    <string name="device_type_receiver">一个功放</string>
+    <string name="brand_title_tv">你的电视是什么品牌？</string>
+    <string name="brand_title_soundbar">你的回音壁是什么品牌？</string>
+    <string name="brand_title_receiver">你的功放是什么品牌？</string>
+    <string name="pairing_programming">正在向遥控器发送编码…</string>
+    <string name="pairing_title">测试音量键</string>
+    <string name="pairing_description">将遥控器指向设备并按音量加减键。音量改变了吗？</string>
+    <string name="pairing_attempt">%1$d/%2$d 已配置</string>
+    <string name="pairing_error_title">无法为遥控器编程</string>
+    <string name="pairing_error_description">确保遥控器已配对且靠近设备（%1$s）</string>
+    <string name="code_set_item">代码设为 %1$d</string>
+    <string name="action_yes">是</string>
+    <string name="action_no">不，尝试下一个</string>
+    <string name="action_choose_code_set">选择一个编码组合</string>
+    <string name="action_try_again">再试一次</string>
+    <string name="action_skip">跳过此编码</string>
+    <string name="action_other_brand">选择另一个品牌</string>
+    <string name="done_title">这个遥控器现在会控制你的%1$s</string>
+    <string name="done_description">电源和音量键会发送红外信号</string>
+    <string name="failed_title">没有 %1$s 代码可用</string>
+    <string name="failed_description">你可以再试一次，或者选择另一品牌。有些设备会以不同名称销售</string>
+    <string name="clear_title">清除遥控器的红外设置？</string>
+    <string name="clear_description">从遥控器中移除红外编码，包括被其他应用设置的。遥控器会停止控制你的设备，直到它被重新设置。</string>
+    <string name="clear_done">遥控器设置已清除</string>
+    <string name="clear_failed">遥控器无法到达</string>
+</resources>

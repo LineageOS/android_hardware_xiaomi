@@ -4,5 +4,24 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <string name="settings_title">設定遙控器按鍵</string>
+    <string name="welcome_description">遙控器可透過紅外線開關您的電視、Soundbar 或 AV 擴音機，並調整音量。</string>
+    <string name="status_configured">已為 %1$s 設定</string>
+    <string name="notice_title">使用此遙控器控制電視</string>
+    <string name="notice_description">系統會逐一測試編碼。每次測試都會播放音樂，讓您確認確認遙控器能否調整音量。請確保沒有開啟靜音。</string>
+    <string name="pairing_attempt">第 %1$d 個編碼組（共 %2$d 組）</string>
+    <string name="pairing_error_description">請確保遙控器已配對並位於附近。（%1$s）</string>
+    <string name="code_set_item">編碼組 %1$d</string>
     <string name="action_yes">是</string>
+    <string name="action_choose_code_set">選擇編碼組</string>
+    <string name="action_skip">略過此編碼組</string>
+    <string name="action_other_brand">選擇其他品牌</string>
+    <string name="done_title">遙控器現可控制您的 %1$s 裝置</string>
+    <string name="done_description">電源鍵和音量鍵會傳送紅外線指令。</string>
+    <string name="failed_title">所有 %1$s 編碼組均無效</string>
+    <string name="failed_description">您可以重試這些編碼組，或選擇其他品牌。部分裝置可能會以不同品牌名稱出售。</string>
+    <string name="clear_title">要清除遙控器的紅外線設定嗎？</string>
+    <string name="clear_description">這會清除遙控器儲存的紅外線編碼，包括其他應用程式設定的編碼。重新設定前，遙控器將無法控制您的裝置。</string>
+    <string name="clear_done">已清除遙控器設定</string>
+    <string name="clear_failed">無法連接遙控器</string>
 </resources>
