@@ -17,6 +17,7 @@ namespace vendor {
 namespace lineage {
 namespace accessories {
 
+// Enables the pen scan of the touch panel, which makes finger touch worse
 static const std::string kPenEnabledPath = "/sys/touchpanel/pen";
 
 static const std::string kWirelessPath = "/sys/class/power_supply/wireless/";
@@ -73,7 +74,11 @@ XiaomiSmartPen::XiaomiSmartPen()
             .dataLink = std::nullopt,
     };
 
-    onEnabledChanged();
+    {
+        std::lock_guard lock(mDataMutex);
+        updatePenInput();
+        updateStatus();
+    }
 
     mWirelessListener.start();
 
@@ -88,14 +93,21 @@ XiaomiSmartPen::XiaomiSmartPen()
 ::ndk::ScopedAStatus XiaomiSmartPen::setEnabled(bool enabled) {
     std::lock_guard lock(mDataMutex);
 
-    if (!writeToFile(kPenEnabledPath, enabled ? "1" : "0")) {
-        LOG(ERROR) << "Failed to write to " << kPenEnabledPath;
-        return ::ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
-    }
-
     mEnabled = enabled;
 
+    updatePenInput();
     updateStatus();
+
+    return ::ndk::ScopedAStatus::ok();
+}
+
+::ndk::ScopedAStatus XiaomiSmartPen::setDataLinkConnected(bool connected) {
+    std::lock_guard lock(mDataMutex);
+
+    LOG(INFO) << "Pen " << (connected ? "connected" : "disconnected");
+    mDataLinkConnected = connected;
+
+    updatePenInput();
 
     return ::ndk::ScopedAStatus::ok();
 }
@@ -119,15 +131,20 @@ void XiaomiSmartPen::updateStatus() {
     onAccessoryStatusUpdated();
 }
 
-void XiaomiSmartPen::onEnabledChanged() {
-    std::lock_guard lock(mDataMutex);
-
-    if (!readFromFile(kPenEnabledPath, mEnabled)) {
-        LOG(ERROR) << "Failed to read from " << kPenEnabledPath;
+void XiaomiSmartPen::updatePenInput() {
+    // The pen can only be used while connected and not charging
+    bool enabled = mEnabled && mDataLinkConnected && !mAccessoryInfo.isCharging;
+    if (mPenInputEnabled == enabled) {
         return;
     }
 
-    updateStatus();
+    if (!writeToFile(kPenEnabledPath, enabled ? "1" : "0")) {
+        LOG(ERROR) << "Failed to write to " << kPenEnabledPath;
+        return;
+    }
+
+    LOG(INFO) << "Pen input " << (enabled ? "enabled" : "disabled");
+    mPenInputEnabled = enabled;
 }
 
 void XiaomiSmartPen::onWirelessChanged(const std::string& chargeState, const std::string& mac,
@@ -147,11 +164,11 @@ void XiaomiSmartPen::onWirelessChanged(const std::string& chargeState, const std
                             ? level
                             : BatteryInfo::BATTERY_LEVEL_UNKNOWN;
 
-    // The address is kept once the pen is detached, but it's only meaningful while attached
+    // The address is kept once the pen is detached, so it's known as soon as the pen has been
+    // attached once, there's only one pen anyway
     std::string address = parsePenMac(mac);
     bool infoChanged = attached != mAccessoryInfo.isCharging;
-    if (attached && !address.empty() &&
-        (!mAccessoryInfo.dataLink || mAccessoryInfo.dataLink->id != address)) {
+    if (!address.empty() && (!mAccessoryInfo.dataLink || mAccessoryInfo.dataLink->id != address)) {
         mAccessoryInfo.dataLink = DataLinkInfo{
                 .type = DataLinkType::BLUETOOTH,
                 .id = address,
@@ -168,6 +185,7 @@ void XiaomiSmartPen::onWirelessChanged(const std::string& chargeState, const std
         onAccessoryInfoUpdated();
     }
 
+    updatePenInput();
     updateStatus();
 }
 
