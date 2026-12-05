@@ -9,6 +9,7 @@
 #include <aidl/vendor/lineage/accessories/BnAccessory.h>
 #include <aidl/vendor/lineage/accessories/UeventListener.h>
 #include <mutex>
+#include <optional>
 #include <string>
 
 namespace aidl {
@@ -27,16 +28,19 @@ class XiaomiSmartPen : public Accessory {
     XiaomiSmartPen(const Accessory&) = delete;
 
     ::ndk::ScopedAStatus setEnabled(bool enabled) override;
+    ::ndk::ScopedAStatus setDataLinkConnected(bool connected) override;
 
   private:
     bool mEnabled = true;
+    bool mDataLinkConnected = false;
+    std::optional<bool> mPenInputEnabled;
 
     int mBatteryLevel = BatteryInfo::BATTERY_LEVEL_UNKNOWN;
     UeventListener mWirelessListener;
 
     std::mutex mDataMutex;
 
-    void onEnabledChanged();
+    void updatePenInput();
     void onWirelessChanged(const std::string& chargeState, const std::string& mac,
                            const std::string& soc);
     void updateStatus();
