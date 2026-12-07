@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb025fd_17c0f2fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-12-07T01:18:17Z",
+      "side": 1,
+      "message": "I now believe this shouldn\u0027t be commonized, it depends on kernel commits",
+      "revId": "b32a29800585f06fb523d2a5d8c605a2485fe412",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
