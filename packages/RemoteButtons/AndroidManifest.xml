@@ -3,87 +3,13 @@
      SPDX-FileCopyrightText: The LineageOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
+<!-- The app is device/lineage/atv/apps/RemoteButtons; this adds the Xiaomi remote programmer -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.lineageos.remotebuttons">
 
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-    <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED" />
-    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS_PRIVILEGED" />
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
-    <uses-permission android:name="com.android.setupwizard.permission.SETUP" />
-
-    <uses-feature
-        android:name="android.hardware.bluetooth_le"
-        android:required="true" />
-    <uses-feature
-        android:name="android.hardware.touchscreen"
-        android:required="false" />
-    <uses-feature
-        android:name="android.software.leanback"
-        android:required="false" />
-
-    <application
-        android:allowBackup="false"
-        android:banner="@drawable/banner"
-        android:icon="@drawable/ic_remote"
-        android:label="@string/app_name"
-        android:supportsRtl="true"
-        android:theme="@style/Theme.RemoteButtons">
-
-        <activity
-            android:name=".MainActivity"
-            android:exported="false"
-            android:launchMode="singleTask" />
-
-        <!-- Setup Wizard step. Disabled by RemoteRegistry while no Xiaomi remote with infrared is
-             paired. Not disabled here: Google's setup wizard skips hooks disabled in the manifest,
-             even once enabled. -->
-        <activity
-            android:name=".SetupWizardActivity"
-            android:exported="true">
-            <!-- Google's setup wizard runs these near the end of setup -->
-            <intent-filter android:priority="4">
-                <action android:name="com.android.setupwizard.action.HOOK_END" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <!-- LineageOS setup wizard's device specific step -->
-            <intent-filter>
-                <action android:name="org.lineageos.settings.device.SUW_SETTINGS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-
-        <!-- TV Settings > Remotes & Accessories > Set up remote buttons. Enabled while a Xiaomi
-             remote with infrared is paired, see RemoteRegistry. -->
-        <provider
-            android:name=".settings.IrSliceProvider"
-            android:authorities="org.lineageos.remotebuttons.slice"
-            android:enabled="false"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.app.slice.category.SLICE" />
-            </intent-filter>
-        </provider>
-
-        <receiver
-            android:name=".settings.RemotePresenceReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
-                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
-
-        <receiver
-            android:name=".PairingPromptReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
+    <application>
+        <meta-data
+            android:name="org.lineageos.remotebuttons.programmer.xiaomi"
+            android:value="org.lineageos.remotebuttons.remote.xiaomi.XiaomiRemoteProgrammer$Factory" />
     </application>
 </manifest>

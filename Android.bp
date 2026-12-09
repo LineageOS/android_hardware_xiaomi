@@ -1,2 +1,5 @@
 soong_namespace {
+    imports: [
+        "device/lineage/atv",
+    ],
 }
