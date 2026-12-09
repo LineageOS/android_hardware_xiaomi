@@ -5,8 +5,11 @@
 
 package org.lineageos.remotebuttons.remote.xiaomi
 
+import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothGattCharacteristic
+import android.content.Context
 import java.util.UUID
+import org.lineageos.remotebuttons.database.BundledIrDatabase
 import org.lineageos.remotebuttons.ir.CodeSet
 import org.lineageos.remotebuttons.ir.IrCode
 import org.lineageos.remotebuttons.ir.IrKey
@@ -24,10 +27,18 @@ import org.lineageos.remotebuttons.remote.RemoteProgrammer
  */
 class XiaomiRemoteProgrammer : RemoteProgrammer {
 
+    /** Declared in the app's manifest, see [RemoteProgrammer]. */
     class Factory : RemoteProgrammer.Factory {
         override val serviceUuid: UUID = SERVICE
 
+        override fun supports(session: GattSession) = Companion.supports(session)
+
         override fun create() = XiaomiRemoteProgrammer()
+
+        override fun database(context: Context) = BundledIrDatabase.get(context, DATABASE)
+
+        override suspend fun onFirstConnection(session: GattSession, device: BluetoothDevice) =
+            XiaomiRemoteInfo.publish(session, device)
     }
 
     override fun supports(codeSet: CodeSet) =
@@ -87,6 +98,15 @@ class XiaomiRemoteProgrammer : RemoteProgrammer {
             return service.getCharacteristic(KEY_CHAR) != null &&
                 service.getCharacteristic(PARAM_CHAR) != null
         }
+
+        /** The stock Xiaomi database, whose codes are already in the remote's format. */
+        private val DATABASE =
+            BundledIrDatabase.Spec(
+                asset = "xiaomi_ir.sqlite",
+                version = 1,
+                format = RAW_FORMAT,
+                idPrefix = "xiaomi",
+            )
 
         private const val MTU = 160
         private const val TYPE_PARAM = 0
