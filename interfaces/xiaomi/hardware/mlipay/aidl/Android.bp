@@ -1,0 +1,29 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+aidl_interface {
+    name: "vendor.xiaomi.hardware.mlipay",
+    vendor_available: true,
+    srcs: ["vendor/xiaomi/hardware/mlipay/*.aidl"],
+    stability: "vintf",
+    owner: "xiaomi",
+
+    backend: {
+        cpp: {
+            enabled: false,
+        },
+        java: {
+            sdk_version: "module_current",
+        },
+    },
+    versions_with_info: [
+        {
+            version: "1",
+            imports: [],
+        },
+    ],
+    frozen: true,
+
+}
