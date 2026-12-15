@@ -7,6 +7,10 @@
     <string name="app_name">Gumbi daljinca</string>
     <string name="settings_title">Nastavi gumbe daljinca</string>
     <string name="permission_needed">Dovoljenje za Bluetooth je potrebno za programiranje daljinca</string>
+    <string name="setup_prompt_title">Upravljajte vaš televizor s tem daljincem</string>
+    <string name="setup_prompt_description">Ta daljinec lahko vklopi ali izklopi vaš televizor, zvočno letev ali sprejemnik in spremeni njihovo glasnost z uporabo infrardečega vmesnika. To lahko storite kasneje v Nastavitve &gt; Daljinci in dodatki.</string>
+    <string name="setup_prompt_set_up">Nastavi zdaj</string>
+    <string name="setup_prompt_skip">Preskoči</string>
     <string name="welcome_description">Daljinec lahko vklopi ali izklopi vaš televizor, zvočno letev ali sprejemnik in spreminja njihovo glasnost z uporabo infrardečega vmesnika.</string>
     <string name="status_configured">Nastavi za %1$s</string>
     <string name="status_not_configured">Ničesar še ni nastavljenega</string>

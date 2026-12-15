@@ -7,6 +7,10 @@
     <string name="app_name">Пульт управления</string>
     <string name="settings_title">Настройка кнопок пульта</string>
     <string name="permission_needed">Необходимо разрешение Bluetooth для настройки пульта</string>
+    <string name="setup_prompt_title">Управляйте вашим ТВ с помощью этого пульта</string>
+    <string name="setup_prompt_description">С помощью пульта дистанционного управления можно включать и выключать телевизор, саундбар или ресивер, а также регулировать громкость с помощью инфракрасного порта. Эту настройку также можно выполнить позже в разделе Настройки &gt; Пульты &amp; аксессуары.</string>
+    <string name="setup_prompt_set_up">Настроить сейчас</string>
+    <string name="setup_prompt_skip">Пропустить</string>
     <string name="welcome_description">С помощью пульта дистанционного управления можно включать и выключать телевизор, саундбар или ресивер, а также регулировать громкость с помощью инфракрасного сигнала.</string>
     <string name="status_configured">Настройка для %1$s.</string>
     <string name="status_not_configured">Пока ничего не настроено.</string>
