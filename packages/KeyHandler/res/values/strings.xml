@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">Xiaomi Pad Keyboard helper</string>
+    <string name="ime_watcher_service_summary">Remaps ESCAPE to GRAVE while typing</string>
+    <string name="ime_watcher_service_description">Detects when a text field is focused so the Xiaomi Pad Keyboard top-left key types the grave/accent character while typing and acts as ESCAPE everywhere else</string>
+</resources>
