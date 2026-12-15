@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb09b94c_2106b6b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-12-15T22:49:14Z",
+      "side": 1,
+      "message": "Matsvei, can you handle this and update the import with the new translations?",
+      "revId": "7508bb47eb0c492aa849f4fe0dff2ab13580e2e8",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
