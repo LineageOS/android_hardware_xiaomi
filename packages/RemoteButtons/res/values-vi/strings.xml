@@ -7,12 +7,16 @@
     <string name="app_name">Các nút điều khiển từ xa</string>
     <string name="settings_title">Thiết lập các nút trên điều khiển từ xa</string>
     <string name="permission_needed">Cần có quyền truy cập Bluetooth để lập trình điều khiển từ xa.</string>
+    <string name="setup_prompt_title">Điều khiển TV của bạn bằng chiếc điều khiển từ xa này</string>
+    <string name="setup_prompt_description">Điều khiển từ xa có thể bật/tắt TV, loa thanh hoặc thiết bị thu âm thanh của bạn, cũng như điều chỉnh âm lượng thông qua tia hồng ngoại. Bạn cũng có thể thực hiện việc này sau đó trong mục Cài đặt &gt; Điều khiển từ xa &amp; Phụ kiện.</string>
+    <string name="setup_prompt_set_up">Thiết lập ngay</string>
+    <string name="setup_prompt_skip">Bỏ qua</string>
     <string name="welcome_description">Điều khiển từ xa có thể bật/tắt TV, loa thanh hoặc thiết bị thu âm thanh của bạn, cũng như điều chỉnh âm lượng của chúng thông qua tia hồng ngoại.</string>
     <string name="status_configured">Thiết lập cho %1$s.</string>
     <string name="status_not_configured">Chưa thiết lập gì cả.</string>
     <string name="action_set_up">Thiết lập</string>
     <string name="action_clear">Xóa thiết lập</string>
-    <string name="notice_title">Điều khiển TV của bạn bằng chiếc điều khiển này</string>
+    <string name="notice_title">Điều khiển TV của bạn bằng chiếc điều khiển từ xa này</string>
     <string name="notice_description">Các mã sẽ được thử lần lượt. Nhạc sẽ phát trong mỗi lần thử để bạn có thể nghe xem điều khiển từ xa có làm thay đổi âm lượng hay không. Hãy đảm bảo rằng âm thanh không bị tắt.</string>
     <string name="device_type_title">Điều khiển từ xa nên dùng để làm gì?</string>
     <string name="device_type_tv">Chỉ cho TV của tôi</string>

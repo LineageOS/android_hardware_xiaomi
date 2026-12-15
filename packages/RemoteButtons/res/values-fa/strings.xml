@@ -7,6 +7,10 @@
     <string name="app_name">دکمه‌های کنترل از راه دور</string>
     <string name="settings_title">تنظیم دکمه‌های کنترل از راه دور</string>
     <string name="permission_needed">برای برنامه‌ریزی کنترل، به مجوز بلوتوث نیاز است.</string>
+    <string name="setup_prompt_title">با این کنترل تلویزیون خود را مدیریت کنید</string>
+    <string name="setup_prompt_description">این کنترل از راه دور می‌تواند با استفاده از مادون قرمز، تلویزیون، ساندبار یا گیرنده شما را روشن و خاموش کند و صدای آن‌ها را تغییر دهد. همچنین می‌توانید بعداً از طریق مسیر تنظیمات &gt; کنترل‌های از راه دور و لوازم جانبی این کار را انجام دهید.</string>
+    <string name="setup_prompt_set_up">تنظیم کردن</string>
+    <string name="setup_prompt_skip">رد‌کردن</string>
     <string name="welcome_description">این کنترل از راه دور می‌تواند با استفاده از مادون قرمز، تلویزیون، ساندبار یا گیرنده شما را روشن و خاموش کند و صدای آن‌ها را تغییر دهد.</string>
     <string name="status_configured">راه‌اندازی برای %1$s.</string>
     <string name="status_not_configured">هنوز چیزی راه‌اندازی نشده است.</string>

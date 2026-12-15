@@ -7,7 +7,11 @@
     <string name="app_name">Zdalne przyciski</string>
     <string name="settings_title">Skonfiguruj przyciski zdalne</string>
     <string name="permission_needed">Aby zaprogramować pilota, wymagane jest uprawnienie Bluetooth.</string>
-    <string name="welcome_description">Pilot może włączać i wyłączać telewizor, pasek dźwięku lub odbiornik i zmieniać głośność za pomocą podczerwieni.</string>
+    <string name="setup_prompt_title">Kontroluj swój telewizor za pomocą tego pilota</string>
+    <string name="setup_prompt_description">Pilot pozwala włączać i wyłączać telewizor, soundbar lub amplituner oraz regulować głośność za pomocą podczerwieni. Można to również zrobić później w sekcji Ustawienia &gt; Piloty i akcesoria.</string>
+    <string name="setup_prompt_set_up">Skonfiguruj teraz</string>
+    <string name="setup_prompt_skip">Pomiń</string>
+    <string name="welcome_description">Pilot może włączać i wyłączać telewizor, soundbar lub odbiornik i zmieniać głośność za pomocą podczerwieni.</string>
     <string name="status_configured">Konfiguracja dla %1$s.</string>
     <string name="status_not_configured">Nic nie zostało jeszcze skonfigurowane.</string>
     <string name="action_set_up">Skonfiguruj</string>
@@ -16,10 +20,10 @@
     <string name="notice_description">Kody będą sprawdzane jeden po drugim. Podczas każdej próby odtwarzana jest muzyka, dzięki czemu można usłyszeć, czy pilot zmienia głośność. Upewnij się, że dźwięk nie jest wyciszony.</string>
     <string name="device_type_title">Co pilot powinien kontrolować?</string>
     <string name="device_type_tv">Tylko mój telewizor</string>
-    <string name="device_type_soundbar">Listwa dźwiękowa</string>
+    <string name="device_type_soundbar">Soundbar</string>
     <string name="device_type_receiver">Odbiornik</string>
     <string name="brand_title_tv">Jakiej marki jest twój telewizor?</string>
-    <string name="brand_title_soundbar">Jakiej marki jest twoja listwa dźwiękowa?</string>
+    <string name="brand_title_soundbar">Jakiej marki jest twój soundbar?</string>
     <string name="brand_title_receiver">Jakiej marki jest twój odbiornik?</string>
     <string name="pairing_programming">Wysyłanie kodów do pilota…</string>
     <string name="pairing_title">Wypróbuj przyciski głośności</string>
