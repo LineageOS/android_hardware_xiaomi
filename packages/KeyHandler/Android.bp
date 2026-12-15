@@ -1,0 +1,38 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "KeyHandler",
+
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    system_ext_specific: true,
+
+    static_libs: [
+        "kotlinx_coroutines",
+        "kotlinx_coroutines_android",
+        "org.lineageos.settings.resources",
+    ],
+
+    optimize: {
+        optimize: true,
+        proguard_flags_files: ["proguard.flags"],
+        shrink_resources: true,
+    },
+
+    required: ["privapp-permissions-keyhandler-xiaomi"],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-keyhandler-xiaomi",
+    src: "privapp-permissions-keyhandler-xiaomi.xml",
+    sub_dir: "permissions",
+    filename_from_src: true,
+    system_ext_specific: true,
+}
