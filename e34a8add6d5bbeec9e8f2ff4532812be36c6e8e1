@@ -16,6 +16,24 @@
       "message": "The a11y service now auto-hides when the keyboard isn\u0027t connected (the same will apply to all the non-tablet devices using this KeyHandler)\n\nHow the icon appears (made one ad hoc): https://imgur.com/a/Vse6Nbj\n\n@bgcngm@gmail.com should we make the strings translatable?",
       "revId": "e34a8add6d5bbeec9e8f2ff4532812be36c6e8e1",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "355db330_d0091a1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-12-15T20:05:51Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "e67d9ef3_8065bf5a",
+      "revId": "e34a8add6d5bbeec9e8f2ff4532812be36c6e8e1",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
