@@ -7,6 +7,10 @@
     <string name="app_name">Butoane telecomandă</string>
     <string name="settings_title">Configurați butoanele telecomenzii</string>
     <string name="permission_needed">Pentru a programa telecomanda este necesară permisiunea Bluetooth.</string>
+    <string name="setup_prompt_title">Controlați televizorul cu această telecomandă</string>
+    <string name="setup_prompt_description">Telecomanda poate porni și opri televizorul, bara sonoră sau receptorul și schimba volumul acestora folosind infraroșu. De asemenea, puteți face acest lucru mai târziu în Setări &gt; Telecomenzi &amp; Accesorii.</string>
+    <string name="setup_prompt_set_up">Configurați acum</string>
+    <string name="setup_prompt_skip">Treci peste</string>
     <string name="welcome_description">Telecomanda poate porni și dezactiva televizorul, bara sonoră sau receptorul și poate schimba volumul acestora folosind infraroșu.</string>
     <string name="status_configured">Configurare pentru %1$s.</string>
     <string name="status_not_configured">Nimic configurat încă.</string>

@@ -7,6 +7,10 @@
     <string name="app_name">Cnaipí an chianrialtáin</string>
     <string name="settings_title">Cumraigh cnaipí an chianrialtáin</string>
     <string name="permission_needed">Tá cead Bluetooth ag teastáil chun an cianrialtán a ríomhchlárú.</string>
+    <string name="setup_prompt_title">Rialaigh do theilifís leis an gcianrialtán seo</string>
+    <string name="setup_prompt_description">Is féidir leis an gcianrialtán do theilifís, do bharra fuaime nó do ghlacadóir a chur ar siúl agus a mhúchadh, chomh maith leis an méid fuaime a choigeartú, trí úsáid a bhaint as infridhearg. Is féidir leat é seo a dhéanamh níos déanaí freisin faoi Socruithe &gt; Cianrialtáin &amp; Gabhálais.</string>
+    <string name="setup_prompt_set_up">Socraigh anois</string>
+    <string name="setup_prompt_skip">Scipeáil</string>
     <string name="welcome_description">Is féidir leis an gcianrialtán do theilifís, do bharra fuaime nó do ghlacadóir a chur ar siúl agus a mhúchadh, chomh maith leis an leibhéal fuaime a athrú, trí úsáid a bhaint as infridhearg.</string>
     <string name="status_configured">Socraigh le haghaidh %1$s.</string>
     <string name="status_not_configured">Níl aon rud curtha ar bun go fóill.</string>

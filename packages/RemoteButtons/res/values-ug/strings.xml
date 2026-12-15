@@ -7,6 +7,10 @@
     <string name="app_name">تىزگىنەك توپچە</string>
     <string name="settings_title">تىزگىنەك توپچە تەڭشىكى</string>
     <string name="permission_needed">تىزگىنەكنى تەڭشەش ئۈچۈن كۆكچىش ئىجازىتىگە ئېھتىياجلىق.</string>
+    <string name="setup_prompt_title">بۇ تىزگىنەكتە تېلېۋىزورنى تىزگىنلەيدۇ</string>
+    <string name="setup_prompt_description">تىزگىنەك ئىنفىرا قىزىل نۇرلۇق ئۈزچات ئارقىلىق تېلېۋىزور، ياڭراتقۇ بالداق ياكى قوبۇللىغۇچنى ئېچىپ ۋە تاقىيالايدۇ ھەمدە ئاۋاز كۈچلۈكلۈكىنى ئۆزگەرتەلەيدۇ. سەل تۇرۇپ تەڭشەك › تىزگىنەك ۋە زاپچاستىن تەڭشىيەلەيسىز.</string>
+    <string name="setup_prompt_set_up">ھازىر تەڭشە</string>
+    <string name="setup_prompt_skip">ئاتلا</string>
     <string name="welcome_description">تىزگىنەك ئىنفىرا قىزىل نۇرلۇق ئۈزچات ئارقىلىق تېلېۋىزور، ياڭراتقۇ بالداق ياكى قوبۇللىغۇچنى ئېچىپ ۋە تاقىيالايدۇ ھەمدە ئاۋاز كۈچلۈكلۈكىنى ئۆزگەرتەلەيدۇ.</string>
     <string name="status_configured">%1$s نى تەڭشەيدۇ.</string>
     <string name="status_not_configured">ھېچنېمە تەڭشەلمىگەن.</string>

@@ -7,6 +7,10 @@
     <string name="app_name">Pulsanti del telecomando</string>
     <string name="settings_title">Configura i pulsanti del telecomando</string>
     <string name="permission_needed">L\'autorizzazione Bluetooth è necessaria per configurare il telecomando.</string>
+    <string name="setup_prompt_title">Controlla la tua TV con questo telecomando</string>
+    <string name="setup_prompt_description">Il telecomando può accendere e spegnere la TV, la soundbar o il ricevitore e modificarne il volume utilizzando gli infrarossi. Puoi farlo anche più tardi in Impostazioni &gt; Telecomandi &amp; Accessori.</string>
+    <string name="setup_prompt_set_up">Configura ora</string>
+    <string name="setup_prompt_skip">Ignora</string>
     <string name="welcome_description">Il telecomando può accendere e spegnere la TV, la soundbar o il ricevitore e regolarne il volume utilizzando gli infrarossi.</string>
     <string name="status_configured">Configurato per %1$s.</string>
     <string name="status_not_configured">Non ancora configurato.</string>

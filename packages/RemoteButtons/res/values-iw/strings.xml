@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">לחצני השלט</string>
+    <string name="settings_title">הגדרת לחצני השלט</string>
+    <string name="permission_needed">כדי לתכנת את השלט נדרשת הרשאת Bluetooth.</string>
+    <string name="welcome_description">השלט יכול להפעיל ולכבות את הטלוויזיה, מקרן הקול או הרסיבר ולשנות את עוצמת הקול באמצעות אינפרה-אדום.</string>
+    <string name="status_configured">הוגדר עבור %1$s.</string>
+    <string name="status_not_configured">עדיין לא הוגדר דבר.</string>
+    <string name="action_set_up">הגדרה</string>
+    <string name="action_clear">מחיקת ההגדרה</string>
+    <string name="notice_title">שליטה בטלוויזיה באמצעות השלט הזה</string>
+    <string name="notice_description">הקודים ינוסו בזה אחר זה. בכל ניסיון תושמע מוזיקה, כדי שאפשר יהיה לשמוע אם השלט משנה את עוצמת הקול. חשוב לוודא שהקול לא מושתק.</string>
+    <string name="device_type_title">במה השלט ישלוט?</string>
+    <string name="device_type_tv">רק הטלוויזיה שלי</string>
+    <string name="device_type_soundbar">מקרן קול</string>
+    <string name="device_type_receiver">רסיבר</string>
+    <string name="brand_title_tv">מה המותג של הטלוויזיה?</string>
+    <string name="brand_title_soundbar">מה המותג של מקרן הקול?</string>
+    <string name="brand_title_receiver">מה המותג של הרסיבר?</string>
+    <string name="pairing_programming">הקודים נשלחים לשלט…</string>
+    <string name="pairing_title">כדאי לנסות את לחצני עוצמת הקול</string>
+    <string name="pairing_description">יש לכוון את השלט אל המכשיר וללחוץ על Vol+‎ או על Vol-‎. האם עוצמת המוזיקה משתנה?</string>
+    <string name="pairing_attempt">ערכת קודים %1$d מתוך %2$d</string>
+    <string name="pairing_error_title">לא ניתן לתכנת את השלט</string>
+    <string name="pairing_error_description">יש לוודא שהשלט מותאם ונמצא בקרבת מקום. (%1$s)</string>
+    <string name="code_set_item">ערכת קודים %1$d</string>
+    <string name="action_yes">כן</string>
+    <string name="action_no">לא, לנסות את הבא</string>
+    <string name="action_choose_code_set">בחירת ערכת קודים</string>
+    <string name="action_try_again">ניסיון חוזר</string>
+    <string name="action_skip">דילוג על ערכת הקודים הזו</string>
+    <string name="action_other_brand">בחירת מותג אחר</string>
+    <string name="done_title">השלט שולט עכשיו במכשיר %1$s</string>
+    <string name="done_description">לחצני ההפעלה ועוצמת הקול שולחים פקודות אינפרה-אדום.</string>
+    <string name="failed_title">אף ערכת קודים של %1$s לא עבדה</string>
+    <string name="failed_description">אפשר לנסות אותן שוב, או לבחור מותג אחר: חלק מהמכשירים נמכרים תחת כמה שמות.</string>
+    <string name="clear_title">למחוק את הגדרת האינפרה-אדום של השלט?</string>
+    <string name="clear_description">קודי האינפרה-אדום יימחקו מהשלט, כולל קודים שהוגדרו על ידי אפליקציות אחרות. השלט יפסיק לשלוט במכשיר עד שיוגדר מחדש.</string>
+    <string name="clear_done">הגדרת השלט נמחקה</string>
+    <string name="clear_failed">לא ניתן להתחבר לשלט</string>
+</resources>
