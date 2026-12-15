@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="org.lineageos.keyhandler.xiaomi">
+
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+
+    <application
+        android:directBootAware="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/device_settings_app_name"
+        android:persistent="true">
+
+        <service
+            android:name=".ImeWatcherService"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_ime_watcher_service"
+            android:label="@string/ime_watcher_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/ime_watcher_config" />
+
+        </service>
+
+        <service
+            android:name=".KeyHandler"
+            android:exported="false"
+            android:permission="KeyHandlerService" />
+
+    </application>
+
+</manifest>
