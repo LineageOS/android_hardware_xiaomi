@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0509fc58_f6e4e659",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-12-15T03:05:17Z",
+      "side": 1,
+      "message": "No idea what CI is complaining about, I have ktfmt 0.62 and it\u0027s giving me different code style for some Kotlin files that are already merged...",
+      "revId": "260c9a11b593ccd8ee756d75f48e3f0742f4cf42",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
