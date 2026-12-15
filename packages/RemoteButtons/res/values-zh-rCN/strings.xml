@@ -7,6 +7,10 @@
     <string name="app_name">遥控器</string>
     <string name="settings_title">设置遥控器</string>
     <string name="permission_needed">需要蓝牙权限来设置遥控器</string>
+    <string name="setup_prompt_title">用这个遥控器控制你的电视</string>
+    <string name="setup_prompt_description">遥控器可以通过红外线控制电视、音响或接收器的开关机和音量调节。您也可以稍后在“设置” &gt; “遥控器和配件”中进行这些设置。</string>
+    <string name="setup_prompt_set_up">现在设置</string>
+    <string name="setup_prompt_skip">跳过</string>
     <string name="welcome_description">遥控器可以使用红外线开关你的电视、回音壁或功放，并改变其音量。</string>
     <string name="status_configured">为%1$s配置</string>
     <string name="status_not_configured">未进行任何设置。</string>

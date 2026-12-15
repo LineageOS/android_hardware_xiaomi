@@ -7,7 +7,11 @@
     <string name="app_name">Botões do comando</string>
     <string name="settings_title">Configurar botões do comando</string>
     <string name="permission_needed">A permissão Bluetooth é necessária para programar o comando.</string>
-    <string name="welcome_description">O comando pode ligar a sua TV, barra de som ou recetor AV ao ligar/desligar e mudar o volume por infravermelhos.</string>
+    <string name="setup_prompt_title">Controle a sua TV com este comando</string>
+    <string name="setup_prompt_description">O comando pode ligar/desligar a sua TV, barra de som ou recetor AV e alterar o volume através de infravermelhos. Pode configurar isto mais tarde em Definições &gt; Comandos e Acessórios.</string>
+    <string name="setup_prompt_set_up">Configurar agora</string>
+    <string name="setup_prompt_skip">Saltar</string>
+    <string name="welcome_description">O comando pode ligar/desligar a sua TV, barra de som ou recetor AV e alterar o volume através de infravermelhos.</string>
     <string name="status_configured">Configurar para %1$s.</string>
     <string name="status_not_configured">Ainda sem nada configurado.</string>
     <string name="action_set_up">Configurar</string>

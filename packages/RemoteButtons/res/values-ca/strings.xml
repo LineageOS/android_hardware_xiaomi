@@ -7,6 +7,10 @@
     <string name="app_name">Botons del comandament</string>
     <string name="settings_title">Configuració dels botons del comandament</string>
     <string name="permission_needed">Cal el permís de Bluetooth per programar el comandament.</string>
+    <string name="setup_prompt_title">Controleu el televisor amb aquest comandament</string>
+    <string name="setup_prompt_description">El comandament pot encendre i apagar el televisor, la barra de so o el receptor, i ajustar-ne el volum mitjançant infrarojos. També podeu fer-ho més endavant a Configuració &gt; Comandaments i accessoris.</string>
+    <string name="setup_prompt_set_up">Configura\'l ara</string>
+    <string name="setup_prompt_skip">Omet</string>
     <string name="welcome_description">El comandament pot encendre i apagar el televisor, barra de so o receptor, i ajustar-ne el volum mitjançant infrarojos.</string>
     <string name="status_configured">Configuració per a %1$s.</string>
     <string name="status_not_configured">Encara no hi ha res configurat.</string>

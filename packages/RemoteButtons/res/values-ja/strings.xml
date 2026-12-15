@@ -7,6 +7,10 @@
     <string name="app_name">リモートボタン</string>
     <string name="settings_title">リモートボタンの設定</string>
     <string name="permission_needed">リモコンをプログラムするには Bluetooth の権限が必要です。</string>
+    <string name="setup_prompt_title">このリモコンでテレビを制御します</string>
+    <string name="setup_prompt_description">このリモコンは赤外線を利用して、テレビ、サウンドバー、またはレシーバーの電源のオン／オフや音量の調整を行えます。設定は「設定」＞「リモコンと周辺機器」で後から変更することも可能です。</string>
+    <string name="setup_prompt_set_up">今すぐ設定</string>
+    <string name="setup_prompt_skip">スキップ</string>
     <string name="welcome_description">リモコンは赤外線を使用して、テレビ、サウンドバー、または受信機のオンオフや音量変更ができます。</string>
     <string name="status_configured">%1$s に設定しました。</string>
     <string name="status_not_configured">まだ設定されていません。</string>
