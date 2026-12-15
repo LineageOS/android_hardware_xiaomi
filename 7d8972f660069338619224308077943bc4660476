@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68a47832_43af7dfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-12-15T02:58:49Z",
+      "side": 1,
+      "message": "Requires no sepolicy, so I haven\u0027t added anything there\n\nThis is supposedly a generic KeyHandler if any other device will need it for other thinkept the generic KeyHandler naming\n\nWorks great, waiting for a few days of usage before placing +1\n\nWill be needed for all Xiaomi tablets starting from the Xiaomi Pad 5 up to whatever has been released nowadays",
+      "revId": "7d8972f660069338619224308077943bc4660476",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
