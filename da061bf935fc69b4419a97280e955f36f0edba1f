@@ -33,6 +33,24 @@
       "message": "Ping, works great",
       "revId": "da061bf935fc69b4419a97280e955f36f0edba1f",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1428caa2_d145ce99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-17T19:02:45Z",
+      "side": 1,
+      "message": "Hmm the keyhandler gets loaded in server or in core?\nBecause that could be a deal breaker...",
+      "parentUuid": "b429d1ee_57cd0063",
+      "revId": "da061bf935fc69b4419a97280e955f36f0edba1f",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
