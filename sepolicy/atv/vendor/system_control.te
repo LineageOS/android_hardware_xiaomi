@@ -1,0 +1,2 @@
+# Probes for a panel backlight, which a TV box has none of
+dontaudit system_control sysfs_backlight:dir search;
