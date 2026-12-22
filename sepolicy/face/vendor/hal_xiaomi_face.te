@@ -1,0 +1,25 @@
+type hal_xiaomi_face, domain;
+type hal_xiaomi_face_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_xiaomi_face)
+hal_server_domain(hal_xiaomi_face, hal_face)
+
+# libcamera2ndk_vendor uses the framework camera service and its callbacks.
+allow hal_xiaomi_face fwk_camera_service:service_manager find;
+allow hal_xiaomi_face surfaceflinger:fd use;
+binder_call(hal_xiaomi_face, cameraserver)
+binder_call(cameraserver, hal_xiaomi_face)
+get_prop(hal_xiaomi_face, camera_config_prop)
+hal_client_domain(hal_xiaomi_face, hal_graphics_allocator)
+
+# Settings owns the enrollment Surface and calls back into its producer listener.
+allow hal_xiaomi_face system_app:binder { call transfer };
+allow system_app hal_xiaomi_face:binder call;
+
+# OpenCL and shared memory for the face engine.
+gpu_sphal_use(hal_xiaomi_face)
+type hal_xiaomi_face_tmpfs, file_type;
+tmpfs_domain(hal_xiaomi_face)
+allow hal_xiaomi_face hal_xiaomi_face_tmpfs:file open;
+
+# Map the engine directly from the read-only vendor archive.
+allow hal_xiaomi_face vendor_xiaomi_face_resources_file:file { read open getattr map execute };
