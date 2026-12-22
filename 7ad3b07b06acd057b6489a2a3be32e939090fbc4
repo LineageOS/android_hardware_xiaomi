@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5b6b82_f5d364ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37711
+      },
+      "writtenOn": "2026-12-22T16:08:55Z",
+      "side": 1,
+      "message": "Modern devices no need HAL, so our HAL can be named \"android.hardware.biometrics.face-service.xiaomi\" instead of \"android.hardware.biometrics.face-service.xiaomi-legacy\"",
+      "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
