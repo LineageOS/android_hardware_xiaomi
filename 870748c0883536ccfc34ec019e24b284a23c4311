@@ -33,6 +33,24 @@
       "message": "Based on an analysis of stock firmware, this HAL should work on Xiaomi devices powered by Qualcomm SoCs ranging from SM8150 to SM8450. Older devices are currently unsupported on the `lineage-24.0` branch, while newer devices are covered by the [xiaomi-faceunlock](https://review.lineageos.org/q/topic:%22xiaomi-faceunlock%22) series.\n\nFor integration examples, see [sm8450-common】(https://github.com/LineageOS/android_device_xiaomi_sm8450-common/commit/c788ef6a4248a7171cf893504c5d55d6773a1212) and [liuqin](https://github.com/liuqin-LAB/android_device_xiaomi_liuqin/commit/a15d847ee5d7a0b83bfca4eeaecf822b6a6a88da).",
       "revId": "870748c0883536ccfc34ec019e24b284a23c4311",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26ea3a8_a6cda17e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37711
+      },
+      "writtenOn": "2026-12-22T15:26:49Z",
+      "side": 1,
+      "message": "\u003e Based on an analysis of stock firmware, this HAL should work on Xiaomi devices powered by Qualcomm SoCs ranging from SM8150 to SM8450. Older devices are currently unsupported on the `lineage-24.0` branch, while newer devices are covered by the [xiaomi-faceunlock](https://review.lineageos.org/q/topic:%22xiaomi-faceunlock%22) series.\n\u003e \n\u003e For integration examples, see [sm8450-common](https://github.com/LineageOS/android_device_xiaomi_sm8450-common/commit/c788ef6a4248a7171cf893504c5d55d6773a1212) and [liuqin](https://github.com/liuqin-LAB/android_device_xiaomi_liuqin/commit/a15d847ee5d7a0b83bfca4eeaecf822b6a6a88da).",
+      "parentUuid": "599488ab_847c4d44",
+      "revId": "870748c0883536ccfc34ec019e24b284a23c4311",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
