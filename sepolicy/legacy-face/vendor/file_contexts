@@ -1,0 +1,2 @@
+/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.face-service\.xiaomi-legacy    u:object_r:hal_xiaomi_legacy_face_exec:s0
+/(vendor|system/vendor)/etc/faceunlock/resources\.zip                                        u:object_r:vendor_xiaomi_legacy_face_resources_file:s0
