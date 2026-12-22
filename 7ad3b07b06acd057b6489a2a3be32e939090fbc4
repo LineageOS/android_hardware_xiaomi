@@ -16,6 +16,23 @@
       "message": "Modern devices no need HAL, so our HAL can be named \"android.hardware.biometrics.face-service.xiaomi\" instead of \"android.hardware.biometrics.face-service.xiaomi-legacy\"",
       "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1cfc98_2d160b54",
+        "filename": "aidl/face/AuthEngine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-12-22T18:58:27Z",
+      "side": 1,
+      "message": "https://github.com/LineageOS/charter/blob/main/device-support-requirements.md#proprietary-files-extraction\n\n\u003e Devices MUST NOT include blobs belonging to Megvii Technology Ltd. or SenseTime Group Ltd.",
+      "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
