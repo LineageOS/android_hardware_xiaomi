@@ -1,0 +1,4 @@
+service vendor.face-legacy-hal /vendor/bin/hw/android.hardware.biometrics.face-service.xiaomi-legacy
+    class late_start
+    user system
+    group system camera
