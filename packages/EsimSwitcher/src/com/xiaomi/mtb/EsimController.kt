@@ -99,13 +99,13 @@ class EsimController private constructor(private val context: Context) {
         miRilJarLoader =
             miRilJarLoader
                 ?: runCatching {
-                        DexClassLoader(
-                            MIRILHOOK_JAR_PATH,
-                            context.getDir("jar", 0).absolutePath,
-                            null,
-                            context.classLoader,
-                        )
-                    }
+                    DexClassLoader(
+                        MIRILHOOK_JAR_PATH,
+                        context.getDir("jar", 0).absolutePath,
+                        null,
+                        context.classLoader,
+                    )
+                }
                     .onFailure { e ->
                         if (DEBUG) Log.d(TAG, "Failed to initialize miRilJarLoader: $e")
                     }
@@ -128,12 +128,12 @@ class EsimController private constructor(private val context: Context) {
         miRilHookCallbackObj =
             miRilHookCallbackObj
                 ?: runCatching {
-                        Proxy.newProxyInstance(
-                            miRilJarLoader,
-                            arrayOf(miRilHookCallbackClass),
-                            MiRilHookCallbackProxy(),
-                        )
-                    }
+                    Proxy.newProxyInstance(
+                        miRilJarLoader,
+                        arrayOf(miRilHookCallbackClass),
+                        MiRilHookCallbackProxy(),
+                    )
+                }
                     .onFailure { e ->
                         if (DEBUG) Log.d(TAG, "Failed to create miRilHookCallbackObj: $e")
                     }
@@ -149,12 +149,12 @@ class EsimController private constructor(private val context: Context) {
                     )
                     ?.let { constructor ->
                         runCatching {
-                                constructor.newInstance(
-                                    context,
-                                    miRilHookCallbackObj,
-                                    context.packageName,
-                                )
-                            }
+                            constructor.newInstance(
+                                context,
+                                miRilHookCallbackObj,
+                                context.packageName,
+                            )
+                        }
                             .onFailure { e ->
                                 if (DEBUG) Log.d(TAG, "Failed to initialize miRilHookObj: $e")
                             }
@@ -168,13 +168,13 @@ class EsimController private constructor(private val context: Context) {
         miRilJarLoader =
             miRilJarLoader
                 ?: runCatching {
-                        DexClassLoader(
-                            MIRILHOOK_JAR_PATH_FALLBACK,
-                            context.getDir("jar", 0).absolutePath,
-                            null,
-                            context.classLoader,
-                        )
-                    }
+                    DexClassLoader(
+                        MIRILHOOK_JAR_PATH_FALLBACK,
+                        context.getDir("jar", 0).absolutePath,
+                        null,
+                        context.classLoader,
+                    )
+                }
                     .onFailure { e ->
                         if (DEBUG) Log.d(TAG, "Failed to initialize miRilJarLoader: $e")
                     }
@@ -189,13 +189,13 @@ class EsimController private constructor(private val context: Context) {
         qcRilJarLoader =
             qcRilJarLoader
                 ?: runCatching {
-                        DexClassLoader(
-                            QCRILHOOK_JAR_PATH,
-                            context.getDir("jar", 0).absolutePath,
-                            null,
-                            context.classLoader,
-                        )
-                    }
+                    DexClassLoader(
+                        QCRILHOOK_JAR_PATH,
+                        context.getDir("jar", 0).absolutePath,
+                        null,
+                        context.classLoader,
+                    )
+                }
                     .onFailure { e ->
                         if (DEBUG) Log.d(TAG, "Failed to initialize qcRilJarLoader: $e")
                     }
@@ -212,12 +212,12 @@ class EsimController private constructor(private val context: Context) {
         qcRilHookCallbackObj =
             qcRilHookCallbackObj
                 ?: runCatching {
-                        Proxy.newProxyInstance(
-                            context.classLoader,
-                            arrayOf(qcRilHookCallbackClass),
-                            QcRilHookCbMethodProxy(),
-                        )
-                    }
+                    Proxy.newProxyInstance(
+                        context.classLoader,
+                        arrayOf(qcRilHookCallbackClass),
+                        QcRilHookCbMethodProxy(),
+                    )
+                }
                     .onFailure { e ->
                         if (DEBUG) Log.d(TAG, "Failed to initialize qcRilHookCallbackObj: $e")
                     }
@@ -233,12 +233,12 @@ class EsimController private constructor(private val context: Context) {
                     )
                     ?.let { constructor ->
                         runCatching {
-                                constructor.newInstance(
-                                    context,
-                                    qcRilHookCallbackObj,
-                                    ActivityThread.currentPackageName(),
-                                )
-                            }
+                            constructor.newInstance(
+                                context,
+                                qcRilHookCallbackObj,
+                                ActivityThread.currentPackageName(),
+                            )
+                        }
                             .onFailure { e ->
                                 if (DEBUG) Log.d(TAG, "Failed to initialize miRilHookObj: $e")
                             }

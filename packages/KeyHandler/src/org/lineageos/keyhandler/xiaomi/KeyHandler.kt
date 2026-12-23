@@ -124,32 +124,31 @@ class KeyHandler(private val context: Context) : DeviceKeyHandler {
                             )
 
                             repeatJob?.cancel()
-                            repeatJob =
-                                coroutineScope.launch {
-                                    var repeatCount = event.repeatCount
+                            repeatJob = coroutineScope.launch {
+                                var repeatCount = event.repeatCount
 
-                                    delay(ViewConfiguration.getKeyRepeatTimeout().toLong())
+                                delay(ViewConfiguration.getKeyRepeatTimeout().toLong())
 
-                                    while (isActive) {
-                                        synchronized(repeatLock) {
-                                            val key = overriddenEscapeKey ?: return@launch
+                                while (isActive) {
+                                    synchronized(repeatLock) {
+                                        val key = overriddenEscapeKey ?: return@launch
 
-                                            inputManager.injectInputEvent(
-                                                graveKeyEvent.copy(
-                                                    eventTime = SystemClock.uptimeMillis(),
-                                                    keyCode = key.keyCode,
-                                                    repeatCount = ++repeatCount,
-                                                    metaState = key.metaState,
-                                                    deviceId = KeyCharacterMap.VIRTUAL_KEYBOARD,
-                                                    scanCode = 0,
-                                                ),
-                                                InputManager.INJECT_INPUT_EVENT_MODE_ASYNC,
-                                            )
-                                        }
-
-                                        delay(ViewConfiguration.getKeyRepeatDelay().toLong())
+                                        inputManager.injectInputEvent(
+                                            graveKeyEvent.copy(
+                                                eventTime = SystemClock.uptimeMillis(),
+                                                keyCode = key.keyCode,
+                                                repeatCount = ++repeatCount,
+                                                metaState = key.metaState,
+                                                deviceId = KeyCharacterMap.VIRTUAL_KEYBOARD,
+                                                scanCode = 0,
+                                            ),
+                                            InputManager.INJECT_INPUT_EVENT_MODE_ASYNC,
+                                        )
                                     }
+
+                                    delay(ViewConfiguration.getKeyRepeatDelay().toLong())
                                 }
+                            }
                         }
 
                         null
