@@ -18,11 +18,10 @@ import vendor.xiaomi.hardware.mlipay.V1_1.IMlipayService
 class IfaaService : Service() {
     private var _mlipayService: IMlipayService? = null
 
-    private val mlipayServiceDeathRecipient =
-        IHwBinder.DeathRecipient {
-            Log.i(LOG_TAG, "mlipay service died")
-            _mlipayService = null
-        }
+    private val mlipayServiceDeathRecipient = IHwBinder.DeathRecipient {
+        Log.i(LOG_TAG, "mlipay service died")
+        _mlipayService = null
+    }
 
     private val mBinder =
         object : IfaaManagerService.Stub() {

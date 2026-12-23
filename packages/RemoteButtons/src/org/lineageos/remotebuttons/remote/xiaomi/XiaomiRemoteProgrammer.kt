@@ -47,11 +47,10 @@ class XiaomiRemoteProgrammer : RemoteProgrammer {
 
     override suspend fun program(session: GattSession, codeSet: CodeSet) {
         val descriptor = requireNotNull(codeSet.rawParameters) { "Code set without descriptor" }
-        val keys =
-            KEY_ORDER.map { (key, type) ->
-                val data = (codeSet.keys[key] as? IrCode.Raw)?.data.orEmpty()
-                block(type, data)
-            }
+        val keys = KEY_ORDER.map { (key, type) ->
+            val data = (codeSet.keys[key] as? IrCode.Raw)?.data.orEmpty()
+            block(type, data)
+        }
         write(session, block(TYPE_PARAM, descriptor), keys)
     }
 
