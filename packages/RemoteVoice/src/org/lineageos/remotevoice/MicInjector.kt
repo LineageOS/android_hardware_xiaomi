@@ -67,13 +67,12 @@ class MicInjector(
     private val recordingCallback =
         object : AudioManager.AudioRecordingCallback() {
             override fun onRecordingConfigChanged(configs: List<AudioRecordingConfiguration>) {
-                val nowActive =
-                    configs.any {
-                        it.audioDevice?.type == AudioDeviceInfo.TYPE_REMOTE_SUBMIX &&
-                            // Rather than an app capturing the submix on purpose
-                            it.clientAudioSource != MediaRecorder.AudioSource.REMOTE_SUBMIX &&
-                            !it.isClientSilenced
-                    }
+                val nowActive = configs.any {
+                    it.audioDevice?.type == AudioDeviceInfo.TYPE_REMOTE_SUBMIX &&
+                        // Rather than an app capturing the submix on purpose
+                        it.clientAudioSource != MediaRecorder.AudioSource.REMOTE_SUBMIX &&
+                        !it.isClientSilenced
+                }
                 if (nowActive == active) return
                 active = nowActive
                 Log.d(TAG, "capture ${if (active) "started" else "stopped"}")
