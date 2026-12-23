@@ -120,7 +120,9 @@ class ImeWatcherService : AccessibilityService() {
 
         /** Check if a service is installed. */
         private fun AccessibilityManager.isServiceInstalled(component: ComponentName) =
-            installedAccessibilityServiceList.any { it.componentName == component }
+            installedAccessibilityServiceList.any {
+                it.componentName == component
+            }
 
         private fun setServiceEnabledInSettings(
             context: Context,
