@@ -69,6 +69,24 @@
       "parentUuid": "d896aed5_3b9c2602",
       "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e8e626_87f46fff",
+        "filename": "aidl/face/AuthEngine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 16185
+      },
+      "writtenOn": "2026-12-24T16:51:15Z",
+      "side": 1,
+      "message": "If it\u0027s packed into an existing APK (note: not hand packed to put it there, but packed in on stock) we haven\u0027t seem any DMCA issues (yet). so there\u0027s that would, in theory be acceptable - as for this resources.zip thing... where is that sourced? Stock?r\u003d",
+      "parentUuid": "28c33e5b_1a8a573e",
+      "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
