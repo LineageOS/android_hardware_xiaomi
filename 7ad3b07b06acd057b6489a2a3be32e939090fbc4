@@ -35,6 +35,24 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe631ede_65867efc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37711
+      },
+      "writtenOn": "2026-12-24T18:00:09Z",
+      "side": 1,
+      "message": "For now, I’m assuming that all Xiaomi SM8450 devices share the same implementation. On liuqin (Xiaomi Pad 6 Pro), the stock `FaceUnlockManager` defines the following path for face template storage.\n\n```java\npublic static final String MODEL_PATH \u003d\n    \"/data/data/com.miui.face/files/template_file.data\";\n```\n\nAlthough the SenseTime SDK supports TEE-based template storage, Xiaomi appears to store face templates in the REE instead.",
+      "parentUuid": "044a87e8_ec143d5d",
+      "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa1cfc98_2d160b54",
