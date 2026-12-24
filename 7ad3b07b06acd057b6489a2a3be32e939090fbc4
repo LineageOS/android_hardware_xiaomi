@@ -33,6 +33,24 @@
       "message": "https://github.com/LineageOS/charter/blob/main/device-support-requirements.md#proprietary-files-extraction\n\n\u003e Devices MUST NOT include blobs belonging to Megvii Technology Ltd. or SenseTime Group Ltd.",
       "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d896aed5_3b9c2602",
+        "filename": "aidl/face/AuthEngine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 35315
+      },
+      "writtenOn": "2026-12-24T10:39:45Z",
+      "side": 1,
+      "message": "https://github.com/LineageOS/android_hardware_oneplus/blob/37f806c3edbe5e5ff099958b30cab6a3c33db35d/aidl/face/FaceEngine.cpp#L207-L216\noplus-legacy-faceunlock also uses st\u0027s library. idk why it could be merged into los. maybe we should ask luk.",
+      "parentUuid": "fa1cfc98_2d160b54",
+      "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
