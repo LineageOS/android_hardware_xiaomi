@@ -158,6 +158,24 @@
       "parentUuid": "02f2209e_095a78c8",
       "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73e6dc3_d1cebb41",
+        "filename": "aidl/face/AuthEngine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 16185
+      },
+      "writtenOn": "2026-12-24T17:34:37Z",
+      "side": 1,
+      "message": "Done - consider approved.",
+      "parentUuid": "c0e34cf3_022ce8c5",
+      "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
