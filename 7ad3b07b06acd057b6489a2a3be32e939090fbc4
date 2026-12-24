@@ -105,6 +105,24 @@
       "parentUuid": "23e8e626_87f46fff",
       "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f2209e_095a78c8",
+        "filename": "aidl/face/AuthEngine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 16185
+      },
+      "writtenOn": "2026-12-24T16:57:39Z",
+      "side": 1,
+      "message": "So, that seems fine to me. Bu @priv.luk@gmail.com may have a different opinion.",
+      "parentUuid": "9e05fe00_2783f740",
+      "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
