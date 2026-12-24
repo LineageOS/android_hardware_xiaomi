@@ -51,6 +51,24 @@
       "parentUuid": "fa1cfc98_2d160b54",
       "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c33e5b_1a8a573e",
+        "filename": "aidl/face/AuthEngine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-12-24T11:56:53Z",
+      "side": 1,
+      "message": "@priv.luk@gmail.com @johnsonnolen@gmail.com what should we do...?",
+      "parentUuid": "d896aed5_3b9c2602",
+      "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
