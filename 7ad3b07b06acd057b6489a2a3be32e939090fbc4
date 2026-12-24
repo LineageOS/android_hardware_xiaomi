@@ -87,6 +87,24 @@
       "parentUuid": "28c33e5b_1a8a573e",
       "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e05fe00_2783f740",
+        "filename": "aidl/face/AuthEngine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 35315
+      },
+      "writtenOn": "2026-12-24T16:54:40Z",
+      "side": 1,
+      "message": "https://github.com/liuqin-LAB/android_device_xiaomi_liuqin/commit/a15d847ee5d7a0b83bfca4eeaecf822b6a6a88da",
+      "parentUuid": "23e8e626_87f46fff",
+      "revId": "7ad3b07b06acd057b6489a2a3be32e939090fbc4",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
