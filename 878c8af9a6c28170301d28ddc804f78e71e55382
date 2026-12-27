@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03dd3f29_c1e9ff24",
+        "filename": "vintf/xiaomi_framework_compatibility_matrix.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-12-27T21:25:35Z",
+      "side": 1,
+      "message": "aidl comes before hidl",
+      "range": {
+        "startLine": 248,
+        "startChar": 17,
+        "endLine": 248,
+        "endChar": 21
+      },
+      "revId": "878c8af9a6c28170301d28ddc804f78e71e55382",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
