@@ -16,6 +16,24 @@
       "message": "should go after this.",
       "revId": "64abc1ef91d2b524cc05f41e4f0c760d817a137e",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c214c1f_d0594fab",
+        "filename": "vintf/xiaomi_framework_compatibility_matrix.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 34737
+      },
+      "writtenOn": "2026-12-28T13:18:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ca7ea25e_2ba5e23e",
+      "revId": "64abc1ef91d2b524cc05f41e4f0c760d817a137e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
