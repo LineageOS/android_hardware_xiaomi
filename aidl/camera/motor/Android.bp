@@ -1,0 +1,32 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "vendor.lineage.camera.motor-service.xiaomi",
+    defaults: ["vendor.lineage.camera.motor-support-ndk-defaults"],
+    init_rc: ["vendor.lineage.camera.motor-service.xiaomi.rc"],
+    vintf_fragment_modules: ["vendor.lineage.camera.motor-service.xiaomi.xml"],
+    relative_install_path: "hw",
+    vendor: true,
+    srcs: [
+        "XiaomiMotor.cpp",
+        "service.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "libhidlbase",
+        "liblog",
+        "libsensorndkbridge",
+        "libutils",
+        "vendor.xiaomi.hardware.motor@1.0",
+    ],
+}
+
+vintf_fragment {
+    name: "vendor.lineage.camera.motor-service.xiaomi.xml",
+    src: "vendor.lineage.camera.motor-service.xiaomi.xml",
+    vendor: true,
+}
