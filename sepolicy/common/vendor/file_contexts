@@ -5,6 +5,7 @@
 /(vendor|system/vendor)/bin/mlipayd@1\.1                                                             u:object_r:vendor_hal_xiaomi_mlipay_default_exec:s0
 
 # Motor
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.camera\.motor-service\.xiaomi                        u:object_r:hal_lineage_camera_motor_xiaomi_exec:s0
 /(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hardware\.motor@1\.0-service                          u:object_r:vendor_hal_xiaomi_motor_default_exec:s0
 
 # Sensors

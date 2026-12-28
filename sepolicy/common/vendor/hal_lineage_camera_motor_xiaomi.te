@@ -1,0 +1,10 @@
+type hal_lineage_camera_motor_xiaomi, domain;
+hal_server_domain(hal_lineage_camera_motor_xiaomi, hal_lineage_camera_motor)
+
+type hal_lineage_camera_motor_xiaomi_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_lineage_camera_motor_xiaomi)
+
+binder_call(hal_lineage_camera_motor_xiaomi, servicemanager)
+
+# Allow hal_lineage_camera_motor_default to interact with the Xiaomi motor service
+hal_client_domain(hal_lineage_camera_motor_xiaomi, vendor_hal_xiaomi_motor)

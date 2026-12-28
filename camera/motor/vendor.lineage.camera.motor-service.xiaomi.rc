@@ -1,0 +1,4 @@
+service vendor.camera-motor-hal /vendor/bin/hw/vendor.lineage.camera.motor-service.xiaomi
+    class hal
+    user system
+    group system
