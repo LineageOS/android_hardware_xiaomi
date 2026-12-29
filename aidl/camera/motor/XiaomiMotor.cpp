@@ -8,6 +8,7 @@
 #include "XiaomiMotor.h"
 
 #include <android-base/logging.h>
+#include <dlfcn.h>
 #include <cstdio>
 
 namespace aidl {
@@ -16,17 +17,10 @@ namespace lineage {
 namespace camera {
 namespace motor {
 
-using ::android::sp;
-using ::android::wp;
-using ::android::hardware::Return;
-using ::android::hardware::Void;
-using ::android::hidl::base::V1_0::IBase;
-using ::vendor::xiaomi::hardware::motor::V1_0::IMotor;
-using ::vendor::xiaomi::hardware::motor::V1_0::MotorEvent;
-
 namespace {
 
-constexpr int32_t kMotorCookie = 1;
+constexpr char kMotorDaemonLibPath[] = "/vendor/lib64/mi.motor.daemon.so";
+constexpr char kMotorDaemonOpenSymbol[] = "hardware_module_open";
 constexpr char kFreeFallSensorType[] = "xiaomi.sensor.free_fall";
 constexpr float kFreeFallEventValue = 2.0f;
 constexpr std::chrono::milliseconds kMoveTimeout{5000};
@@ -34,39 +28,20 @@ constexpr std::chrono::milliseconds kCalibrateTimeout{15000};
 
 }  // namespace
 
-XiaomiMotor::MotorCallback::MotorCallback(XiaomiMotor* parent) : mParent(parent) {}
+const XiaomiMotor::DaemonCallback XiaomiMotor::kDaemonCallback = {
+        .notify = &XiaomiMotor::onDaemonNotify,
+};
 
-void XiaomiMotor::MotorCallback::detach() {
-    std::lock_guard<std::mutex> lock(mMutex);
-    mParent = nullptr;
-}
-
-Return<void> XiaomiMotor::MotorCallback::onNotify(const MotorEvent& event) {
-    std::lock_guard<std::mutex> lock(mMutex);
-    if (mParent != nullptr) {
-        mParent->handleMotorEvent(event);
+void XiaomiMotor::onDaemonNotify(void* ctx, int32_t event) {
+    auto* self = static_cast<XiaomiMotor*>(ctx);
+    if (self == nullptr || self->mStopping.load()) {
+        return;
     }
-    return Void();
-}
-
-XiaomiMotor::MotorDeathRecipient::MotorDeathRecipient(XiaomiMotor* parent) : mParent(parent) {}
-
-void XiaomiMotor::MotorDeathRecipient::detach() {
-    std::lock_guard<std::mutex> lock(mMutex);
-    mParent = nullptr;
-}
-
-void XiaomiMotor::MotorDeathRecipient::serviceDied(uint64_t /*cookie*/, const wp<IBase>& /*who*/) {
-    std::lock_guard<std::mutex> lock(mMutex);
-    if (mParent != nullptr) {
-        mParent->handleMotorDied();
-    }
+    self->handleMotorEvent(event);
 }
 
 XiaomiMotor::XiaomiMotor()
     : Motor(CameraFacing::FRONT),
-      mMotorCallback(new MotorCallback(this)),
-      mDeathRecipient(new MotorDeathRecipient(this)),
       mFreeFallListener(std::make_unique<SensorListener>(
               kFreeFallSensorType,
               [this](const ASensorEvent& event) { onFreeFallSensorEvent(event); },
@@ -91,19 +66,13 @@ XiaomiMotor::~XiaomiMotor() {
         mFreeFallListener->stop();
     }
 
-    mMotorCallback->detach();
-    mDeathRecipient->detach();
-
-    sp<IMotor> motor;
-    {
-        std::lock_guard<std::mutex> lock(mMotorMutex);
-        motor = std::move(mMotor);
+    std::lock_guard<std::mutex> lock(mHardwareMutex);
+    if (mDaemonInitialized && mDaemonOps != nullptr) {
+        mDaemonOps->disable();
+        mDaemonOps->release();
+        mDaemonInitialized = false;
     }
-
-    if (motor != nullptr) {
-        motor->unlinkToDeath(mDeathRecipient);
-        motor->setMotorCallback(nullptr);
-    }
+    mDaemonOps = nullptr;
 }
 
 void XiaomiMotor::init() {
@@ -116,10 +85,12 @@ void XiaomiMotor::init() {
 void XiaomiMotor::dump(int fd, const char** args, uint32_t numArgs) const {
     Motor::dump(fd, args, numArgs);
 
-    bool connected = false;
+    bool daemonLoaded = false;
+    bool daemonInitialized = false;
     {
-        std::lock_guard<std::mutex> lock(mMotorMutex);
-        connected = (mMotor != nullptr);
+        std::lock_guard<std::mutex> lock(mHardwareMutex);
+        daemonLoaded = (mDaemonOps != nullptr);
+        daemonInitialized = mDaemonInitialized;
     }
 
     int32_t lastStatus;
@@ -129,7 +100,9 @@ void XiaomiMotor::dump(int fd, const char** args, uint32_t numArgs) const {
     }
 
     dprintf(fd, "    XiaomiMotor:\n");
-    dprintf(fd, "      IMotor connected: %s\n", connected ? "true" : "false");
+    dprintf(fd, "      daemon library: %s\n", kMotorDaemonLibPath);
+    dprintf(fd, "      daemon loaded: %s\n", daemonLoaded ? "true" : "false");
+    dprintf(fd, "      daemon initialized: %s\n", daemonInitialized ? "true" : "false");
     dprintf(fd, "      last motor status: %s (%d)\n", motorStatusToString(lastStatus), lastStatus);
     dprintf(fd, "      free-fall sensor: %s\n", kFreeFallSensorType);
 
@@ -142,21 +115,13 @@ std::optional<MotorError> XiaomiMotor::onExtend() {
     std::lock_guard<std::mutex> lock(mHardwareMutex);
     mUseShortTakeback = false;
 
-    sp<IMotor> motor = getMotor();
-    if (motor == nullptr) {
+    if (!loadDaemonLocked()) {
         return MotorError::POPUP_FAILED;
     }
 
-    std::optional<int32_t> currentStatus = queryMotorStatus(motor);
+    const std::optional<int32_t> currentStatus = queryMotorStatusLocked();
     if (!currentStatus.has_value()) {
-        motor = getMotor();
-        if (motor == nullptr) {
-            return MotorError::POPUP_FAILED;
-        }
-        currentStatus = queryMotorStatus(motor);
-        if (!currentStatus.has_value()) {
-            return MotorError::POPUP_FAILED;
-        }
+        return MotorError::POPUP_FAILED;
     }
 
     LOG(DEBUG) << "onExtend: status=" << motorStatusToString(*currentStatus) << " ("
@@ -174,9 +139,9 @@ std::optional<MotorError> XiaomiMotor::onExtend() {
         return MotorError::POPUP_FAILED;
     }
 
-    const int32_t result =
-            runMotorCommandLocked(motor, PendingOp::EXTEND, /*shortRetract=*/false, kMoveTimeout,
-                                  [](const sp<IMotor>& m) { return m->popupMotor(kMotorCookie); });
+    const int32_t result = runMotorCommandLocked(PendingOp::EXTEND, /*shortRetract=*/false,
+                                                 kMoveTimeout,
+                                                 [](const DaemonOps& ops) { ops.popUp(); });
 
     if (result == MOTOR_STATUS_POPUP_OK) {
         return std::nullopt;
@@ -194,21 +159,13 @@ std::optional<MotorError> XiaomiMotor::onRetract() {
     std::lock_guard<std::mutex> lock(mHardwareMutex);
     const bool shortTakeback = mUseShortTakeback.exchange(false);
 
-    sp<IMotor> motor = getMotor();
-    if (motor == nullptr) {
+    if (!loadDaemonLocked()) {
         return MotorError::RETRACT_FAILED;
     }
 
-    std::optional<int32_t> currentStatus = queryMotorStatus(motor);
+    const std::optional<int32_t> currentStatus = queryMotorStatusLocked();
     if (!currentStatus.has_value()) {
-        motor = getMotor();
-        if (motor == nullptr) {
-            return MotorError::RETRACT_FAILED;
-        }
-        currentStatus = queryMotorStatus(motor);
-        if (!currentStatus.has_value()) {
-            return MotorError::RETRACT_FAILED;
-        }
+        return MotorError::RETRACT_FAILED;
     }
 
     LOG(DEBUG) << "onRetract: status=" << motorStatusToString(*currentStatus) << " ("
@@ -226,7 +183,7 @@ std::optional<MotorError> XiaomiMotor::onRetract() {
         return MotorError::RETRACT_FAILED;
     }
 
-    const int32_t result = retractHardwareLocked(motor, shortTakeback);
+    const int32_t result = retractHardwareLocked(shortTakeback);
 
     if (result == MOTOR_STATUS_TAKEBACK_OK || (shortTakeback && result == MOTOR_STATUS_DROPPED)) {
         return std::nullopt;
@@ -247,16 +204,15 @@ std::optional<MotorError> XiaomiMotor::onRetract() {
         mFreeFallListener->stop();
     }
 
-    sp<IMotor> motor = getMotor();
-    if (motor == nullptr) {
+    if (!loadDaemonLocked()) {
         return ::ndk::ScopedAStatus::fromServiceSpecificError(
                 static_cast<int32_t>(MotorError::CALIBRATION_FAILED));
     }
 
     LOG(INFO) << "Starting motor calibration";
-    const int32_t result = runMotorCommandLocked(
-            motor, PendingOp::CALIBRATE, /*shortRetract=*/false, kCalibrateTimeout,
-            [](const sp<IMotor>& m) { return m->calibration(); });
+    const int32_t result = runMotorCommandLocked(PendingOp::CALIBRATE, /*shortRetract=*/false,
+                                                 kCalibrateTimeout,
+                                                 [](const DaemonOps& ops) { ops.calibration(); });
 
     if (result == MOTOR_STATUS_CALIB_OK) {
         LOG(INFO) << "Motor calibration succeeded";
@@ -282,51 +238,53 @@ void XiaomiMotor::onRetracted() {
     mFallTriggered = false;
 }
 
-sp<IMotor> XiaomiMotor::getMotor() {
-    std::lock_guard<std::mutex> lock(mMotorMutex);
-    if (mMotor != nullptr) {
-        return mMotor;
+bool XiaomiMotor::loadDaemonLocked() {
+    if (mDaemonInitialized && mDaemonOps != nullptr) {
+        return true;
     }
 
-    sp<IMotor> motor = IMotor::getService();
-    if (motor == nullptr) {
-        LOG(ERROR) << "Failed to get vendor.xiaomi.hardware.motor@1.0::IMotor service";
-        return nullptr;
-    }
-
-    auto ret = motor->setMotorCallback(mMotorCallback);
-    if (!ret.isOk()) {
-        LOG(ERROR) << "Failed to set motor callback: " << ret.description();
-        return nullptr;
-    }
-
-    auto linkRet = motor->linkToDeath(mDeathRecipient, 0);
-    if (!linkRet.isOk() || !linkRet) {
-        LOG(WARNING) << "Failed to link to IMotor death recipient";
-    }
-
-    mMotor = motor;
-    return mMotor;
-}
-
-void XiaomiMotor::clearMotor(const sp<IMotor>& motor) {
-    std::lock_guard<std::mutex> lock(mMotorMutex);
-    if (mMotor == motor) {
-        mMotor = nullptr;
-    }
-}
-
-std::optional<int32_t> XiaomiMotor::queryMotorStatus(const sp<IMotor>& motor) {
-    auto ret = motor->getMotorStatus();
-    if (!ret.isOk()) {
-        LOG(ERROR) << "getMotorStatus failed: " << ret.description();
-        if (ret.isDeadObject()) {
-            clearMotor(motor);
+    if (mDaemonHandle == nullptr) {
+        mDaemonHandle = dlopen(kMotorDaemonLibPath, RTLD_NOW | RTLD_LOCAL);
+        if (mDaemonHandle == nullptr) {
+            LOG(ERROR) << "Failed to load " << kMotorDaemonLibPath << ": " << dlerror();
+            return false;
         }
+    }
+
+    dlerror();
+    auto openFn = reinterpret_cast<DaemonOps* (*)()>(dlsym(mDaemonHandle, kMotorDaemonOpenSymbol));
+    const char* symError = dlerror();
+    if (openFn == nullptr || symError != nullptr) {
+        LOG(ERROR) << "Failed to find " << kMotorDaemonOpenSymbol << ": "
+                   << (symError != nullptr ? symError : "null symbol");
+        return false;
+    }
+
+    DaemonOps* ops = openFn();
+    if (ops == nullptr || ops->initialize == nullptr || ops->release == nullptr ||
+        ops->popUp == nullptr || ops->retract == nullptr || ops->enable == nullptr ||
+        ops->disable == nullptr || ops->setCallback == nullptr || ops->calibration == nullptr ||
+        ops->getStatus == nullptr || ops->falldown == nullptr) {
+        LOG(ERROR) << kMotorDaemonOpenSymbol << " returned an invalid dispatch table";
+        return false;
+    }
+
+    ops->initialize();
+    ops->setCallback(this, &kDaemonCallback);
+    ops->enable();
+
+    mDaemonOps = ops;
+    mDaemonInitialized = true;
+    LOG(INFO) << "Loaded and initialized " << kMotorDaemonLibPath;
+    return true;
+}
+
+std::optional<int32_t> XiaomiMotor::queryMotorStatusLocked() {
+    if (mDaemonOps == nullptr || !mDaemonInitialized) {
         return std::nullopt;
     }
 
-    const int32_t status = static_cast<int32_t>(ret);
+    const int32_t status = mDaemonOps->getStatus();
     {
         std::lock_guard<std::mutex> lock(mEventMutex);
         mLastStatus = status;
@@ -334,9 +292,13 @@ std::optional<int32_t> XiaomiMotor::queryMotorStatus(const sp<IMotor>& motor) {
     return status;
 }
 
-int32_t XiaomiMotor::runMotorCommandLocked(
-        const sp<IMotor>& motor, PendingOp op, bool shortRetract, std::chrono::milliseconds timeout,
-        const std::function<Return<void>(const sp<IMotor>&)>& command) {
+int32_t XiaomiMotor::runMotorCommandLocked(PendingOp op, bool shortRetract,
+                                           std::chrono::milliseconds timeout,
+                                           const std::function<void(const DaemonOps&)>& command) {
+    if (mDaemonOps == nullptr || !mDaemonInitialized) {
+        return MOTOR_STATUS_NOT_INIT;
+    }
+
     {
         std::lock_guard<std::mutex> lock(mEventMutex);
         mPendingOp = op;
@@ -344,20 +306,7 @@ int32_t XiaomiMotor::runMotorCommandLocked(
         mPendingResult.reset();
     }
 
-    Return<void> ret = command(motor);
-    if (!ret.isOk()) {
-        LOG(ERROR) << "IMotor command failed: " << ret.description();
-        {
-            std::lock_guard<std::mutex> lock(mEventMutex);
-            mPendingOp = PendingOp::NONE;
-            mPendingShortRetract = false;
-            mPendingResult.reset();
-        }
-        if (ret.isDeadObject()) {
-            clearMotor(motor);
-        }
-        return MOTOR_STATUS_INVALID;
-    }
+    command(*mDaemonOps);
 
     std::optional<int32_t> result;
     {
@@ -378,27 +327,22 @@ int32_t XiaomiMotor::runMotorCommandLocked(
         return MOTOR_STATUS_CANCELED;
     }
 
-    LOG(WARNING) << "Timed out waiting for IMotor callback, polling motor status";
-    return queryMotorStatus(motor).value_or(MOTOR_STATUS_INVALID);
+    LOG(WARNING) << "Timed out waiting for motor daemon callback, polling motor status";
+    return queryMotorStatusLocked().value_or(MOTOR_STATUS_INVALID);
 }
 
-int32_t XiaomiMotor::retractHardwareLocked(const sp<IMotor>& motor, bool shortTakeback) {
+int32_t XiaomiMotor::retractHardwareLocked(bool shortTakeback) {
     if (shortTakeback) {
-        LOG(INFO) << "Retracting motor via takebackMotorShortly()";
+        LOG(INFO) << "Retracting motor via falldown()";
+        return runMotorCommandLocked(PendingOp::RETRACT, /*shortRetract=*/true, kMoveTimeout,
+                                     [](const DaemonOps& ops) { ops.falldown(); });
     }
-    return runMotorCommandLocked(motor, PendingOp::RETRACT, shortTakeback, kMoveTimeout,
-                                 [shortTakeback](const sp<IMotor>& m) {
-                                     if (shortTakeback) {
-                                         return m->takebackMotorShortly();
-                                     }
-                                     return m->takebackMotor(kMotorCookie);
-                                 });
+    return runMotorCommandLocked(PendingOp::RETRACT, /*shortRetract=*/false, kMoveTimeout,
+                                 [](const DaemonOps& ops) { ops.retract(); });
 }
 
-void XiaomiMotor::handleMotorEvent(const MotorEvent& event) {
-    const int32_t status = event.value;
-    LOG(DEBUG) << "onNotify: cookie=" << event.cookie << ", status=" << motorStatusToString(status)
-               << " (" << status << ")";
+void XiaomiMotor::handleMotorEvent(int32_t status) {
+    LOG(DEBUG) << "onNotify: status=" << motorStatusToString(status) << " (" << status << ")";
 
     bool consumedByPendingOp = false;
     {
@@ -490,21 +434,6 @@ void XiaomiMotor::handleMotorEvent(const MotorEvent& event) {
     }
 }
 
-void XiaomiMotor::handleMotorDied() {
-    LOG(WARNING) << "Xiaomi IMotor HAL died";
-    {
-        std::lock_guard<std::mutex> lock(mMotorMutex);
-        mMotor = nullptr;
-    }
-    {
-        std::lock_guard<std::mutex> lock(mEventMutex);
-        if (mPendingOp != PendingOp::NONE) {
-            mPendingResult = MOTOR_STATUS_NOT_INIT;
-            mEventCv.notify_all();
-        }
-    }
-}
-
 void XiaomiMotor::onFreeFallSensorEvent(const ASensorEvent& event) {
     if (event.data[0] != kFreeFallEventValue) {
         return;
@@ -541,8 +470,7 @@ void XiaomiMotor::asyncLoop() {
 void XiaomiMotor::runStartupCheck() {
     std::lock_guard<std::mutex> lock(mHardwareMutex);
 
-    sp<IMotor> motor = getMotor();
-    if (motor == nullptr) {
+    if (!loadDaemonLocked()) {
         return;
     }
 
@@ -550,7 +478,7 @@ void XiaomiMotor::runStartupCheck() {
         return;
     }
 
-    const std::optional<int32_t> status = queryMotorStatus(motor);
+    const std::optional<int32_t> status = queryMotorStatusLocked();
     if (!status.has_value()) {
         return;
     }
@@ -559,7 +487,7 @@ void XiaomiMotor::runStartupCheck() {
 
     if (*status == MOTOR_STATUS_POPUP_OK || *status == MOTOR_STATUS_TAKEBACK_JAMMED) {
         LOG(INFO) << "Retracting motor on startup";
-        const int32_t result = retractHardwareLocked(motor, /*shortTakeback=*/false);
+        const int32_t result = retractHardwareLocked(/*shortTakeback=*/false);
         if (result == MOTOR_STATUS_REQUEST_CALIB || result == MOTOR_STATUS_CALIB_ERROR) {
             notifyCalibrationNeeded();
         }
@@ -577,15 +505,14 @@ void XiaomiMotor::handleForcedRetractAsync() {
 
     handleForcedRetract();
 
-    sp<IMotor> motor = getMotor();
-    if (motor == nullptr) {
+    if (!loadDaemonLocked()) {
         return;
     }
 
-    const std::optional<int32_t> status = queryMotorStatus(motor);
+    const std::optional<int32_t> status = queryMotorStatusLocked();
     if (status.has_value() && *status != MOTOR_STATUS_TAKEBACK_OK &&
         *status != MOTOR_STATUS_CALIB_OK) {
-        const int32_t result = retractHardwareLocked(motor, /*shortTakeback=*/false);
+        const int32_t result = retractHardwareLocked(/*shortTakeback=*/false);
         if (result == MOTOR_STATUS_REQUEST_CALIB || result == MOTOR_STATUS_CALIB_ERROR) {
             notifyCalibrationNeeded();
         } else if (result != MOTOR_STATUS_TAKEBACK_OK) {

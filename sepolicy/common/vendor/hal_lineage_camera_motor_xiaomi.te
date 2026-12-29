@@ -6,8 +6,8 @@ init_daemon_domain(hal_lineage_camera_motor_xiaomi)
 
 binder_call(hal_lineage_camera_motor_xiaomi, servicemanager)
 
-# Allow hal_lineage_camera_motor_default to interact with the Xiaomi motor service
-hal_client_domain(hal_lineage_camera_motor_xiaomi, vendor_hal_xiaomi_motor)
+# Search /mnt/vendor for calibration data
+allow hal_lineage_camera_motor_xiaomi mnt_vendor_file:dir search;
 
 # android.frameworks.sensorservice through libsensorndkbridge
 allow hal_lineage_camera_motor_xiaomi fwk_sensor_service:service_manager find;

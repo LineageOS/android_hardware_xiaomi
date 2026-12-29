@@ -7,9 +7,6 @@
 
 #include <aidl/vendor/lineage/camera/motor/Motor.h>
 #include <aidl/vendor/lineage/camera/motor/SensorListener.h>
-#include <hidl/HidlSupport.h>
-#include <vendor/xiaomi/hardware/motor/1.0/IMotor.h>
-#include <vendor/xiaomi/hardware/motor/1.0/IMotorCallback.h>
 
 #include <atomic>
 #include <chrono>
@@ -67,49 +64,34 @@ class XiaomiMotor final : public Motor {
         CALIBRATE,
     };
 
-    class MotorCallback : public ::vendor::xiaomi::hardware::motor::V1_0::IMotorCallback {
-      public:
-        explicit MotorCallback(XiaomiMotor* parent);
-        void detach();
-
-        ::android::hardware::Return<void> onNotify(
-                const ::vendor::xiaomi::hardware::motor::V1_0::MotorEvent& event) override;
-
-      private:
-        std::mutex mMutex;
-        XiaomiMotor* mParent;
+    struct DaemonCallback {
+        void (*notify)(void* ctx, int32_t event);
     };
 
-    class MotorDeathRecipient : public ::android::hardware::hidl_death_recipient {
-      public:
-        explicit MotorDeathRecipient(XiaomiMotor* parent);
-        void detach();
-
-        void serviceDied(uint64_t cookie,
-                         const ::android::wp<::android::hidl::base::V1_0::IBase>& who) override;
-
-      private:
-        std::mutex mMutex;
-        XiaomiMotor* mParent;
+    struct DaemonOps {
+        void (*initialize)();
+        void (*release)();
+        void (*popUp)();
+        void (*retract)();
+        void (*enable)();
+        void (*disable)();
+        void (*setCallback)(void* ctx, const DaemonCallback* cb);
+        void (*calibration)();
+        int32_t (*getStatus)();
+        void (*falldown)();
     };
 
-    ::android::sp<::vendor::xiaomi::hardware::motor::V1_0::IMotor> getMotor();
-    void clearMotor(const ::android::sp<::vendor::xiaomi::hardware::motor::V1_0::IMotor>& motor);
-    std::optional<int32_t> queryMotorStatus(
-            const ::android::sp<::vendor::xiaomi::hardware::motor::V1_0::IMotor>& motor);
+    static void onDaemonNotify(void* ctx, int32_t event);
 
-    int32_t runMotorCommandLocked(
-            const ::android::sp<::vendor::xiaomi::hardware::motor::V1_0::IMotor>& motor,
-            PendingOp op, bool shortRetract, std::chrono::milliseconds timeout,
-            const std::function<::android::hardware::Return<void>(
-                    const ::android::sp<::vendor::xiaomi::hardware::motor::V1_0::IMotor>&)>&
-                    command);
-    int32_t retractHardwareLocked(
-            const ::android::sp<::vendor::xiaomi::hardware::motor::V1_0::IMotor>& motor,
-            bool shortTakeback);
+    bool loadDaemonLocked();
+    std::optional<int32_t> queryMotorStatusLocked();
 
-    void handleMotorEvent(const ::vendor::xiaomi::hardware::motor::V1_0::MotorEvent& event);
-    void handleMotorDied();
+    int32_t runMotorCommandLocked(PendingOp op, bool shortRetract,
+                                  std::chrono::milliseconds timeout,
+                                  const std::function<void(const DaemonOps&)>& command);
+    int32_t retractHardwareLocked(bool shortTakeback);
+
+    void handleMotorEvent(int32_t status);
     void onFreeFallSensorEvent(const ASensorEvent& event);
 
     void asyncLoop();
@@ -118,12 +100,12 @@ class XiaomiMotor final : public Motor {
 
     static const char* motorStatusToString(int32_t status);
 
-    mutable std::mutex mMotorMutex;
-    ::android::sp<::vendor::xiaomi::hardware::motor::V1_0::IMotor> mMotor;
-    ::android::sp<MotorCallback> mMotorCallback;
-    ::android::sp<MotorDeathRecipient> mDeathRecipient;
+    static const DaemonCallback kDaemonCallback;
 
-    std::mutex mHardwareMutex;
+    mutable std::mutex mHardwareMutex;
+    void* mDaemonHandle = nullptr;
+    DaemonOps* mDaemonOps = nullptr;
+    bool mDaemonInitialized = false;
 
     mutable std::mutex mEventMutex;
     std::condition_variable mEventCv;
