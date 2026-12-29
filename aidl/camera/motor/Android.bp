@@ -17,11 +17,9 @@ cc_binary {
     shared_libs: [
         "libbase",
         "libbinder_ndk",
-        "libhidlbase",
+        "libdl",
         "liblog",
         "libsensorndkbridge",
-        "libutils",
-        "vendor.xiaomi.hardware.motor@1.0",
     ],
 }
 
