@@ -11,11 +11,9 @@
 #include <android-base/logging.h>
 #include <android/binder_manager.h>
 #include <android/binder_process.h>
-#include <hidl/HidlTransportSupport.h>
 
 using ::aidl::vendor::lineage::camera::motor::CameraMotor;
 using ::aidl::vendor::lineage::camera::motor::XiaomiMotor;
-using ::android::hardware::configureRpcThreadpool;
 
 namespace {
 
@@ -33,7 +31,6 @@ class XiaomiCameraMotor : public CameraMotor {
 int main() {
     ABinderProcess_setThreadPoolMaxThreadCount(2);
     ABinderProcess_startThreadPool();
-    configureRpcThreadpool(2, false /* callerWillJoin */);
 
     std::shared_ptr<XiaomiCameraMotor> cameraMotor = ndk::SharedRefBase::make<XiaomiCameraMotor>();
 
