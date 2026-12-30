@@ -1,0 +1,4 @@
+# SystemUI creates it by name and reads its annotations
+-keep class org.lineageos.heartrate.overlay.HeartRateOverlayPlugin {
+  *;
+}

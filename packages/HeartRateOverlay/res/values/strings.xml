@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">Heart rate overlay</string>
+
+    <!-- Asks the user to hold their finger on the marked spot of the display [CHAR LIMIT=80] -->
+    <string name="hint">Hold your finger here to measure your heart rate</string>
+    <!-- Shown until the first estimate of the heart rate is available [CHAR LIMIT=30] -->
+    <string name="measuring">Measuring\u2026</string>
+    <!-- Estimate of the heart rate, updated during the measurement. BPM means beats per minute [CHAR LIMIT=30] -->
+    <string name="estimate">about <xliff:g id="bpm" example="72">%1$d</xliff:g> BPM</string>
+    <!-- Final heart rate. BPM means beats per minute [CHAR LIMIT=30] -->
+    <string name="result"><xliff:g id="bpm" example="72">%1$d</xliff:g> BPM</string>
+    <!-- Shown during the measurement [CHAR LIMIT=60] -->
+    <string name="keep_still">Keep your finger still</string>
+    <!-- Shown once the measurement is done [CHAR LIMIT=60] -->
+    <string name="complete">Measurement complete</string>
+    <!-- Shown after one of the errors below, once the finger was lifted [CHAR LIMIT=60] -->
+    <string name="retry">Hold your finger here to try again</string>
+    <!-- Shown after one of the errors below, while the finger is still on the display [CHAR LIMIT=60] -->
+    <string name="lift_and_retry">Lift your finger to try again</string>
+    <!-- The measurement failed because the finger was lifted before it was done [CHAR LIMIT=60] -->
+    <string name="error_finger_lifted">Finger lifted too early</string>
+    <!-- The measurement failed because no pulse could be detected [CHAR LIMIT=60] -->
+    <string name="error_bad_signal">Couldn\'t detect your pulse</string>
+    <!-- The measurement failed because the fingerprint sensor was used for something else [CHAR LIMIT=60] -->
+    <string name="error_busy">Fingerprint sensor is busy</string>
+    <!-- The measurement failed for another reason [CHAR LIMIT=60] -->
+    <string name="error_failed">Couldn\'t measure your heart rate</string>
+    <!-- Content description of the marked spot on the display where the finger has to be held [CHAR LIMIT=NONE] -->
+    <string name="target_description">Fingerprint sensor</string>
+</resources>
