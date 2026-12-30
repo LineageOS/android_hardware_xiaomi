@@ -1,0 +1,2 @@
+# SystemUI replaces these with its own, but not kotlin.Function, which breaks casts in coroutines
+rule kotlin.jvm.functions.** org.lineageos.heartrate.overlay.functions.@1
