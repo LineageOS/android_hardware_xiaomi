@@ -10,6 +10,7 @@
 #include <aidl/android/hardware/biometrics/fingerprint/BnFingerprint.h>
 
 #include "FingerprintConfig.h"
+#include "HeartRateLight.h"
 #include "LockoutTracker.h"
 #include "Session.h"
 #include "UdfpsHandler.h"
@@ -31,6 +32,9 @@ class Fingerprint : public BnFingerprint {
                                      const std::shared_ptr<ISessionCallback>& cb,
                                      std::shared_ptr<ISession>* out) override;
 
+    // Null if the device does not support it
+    std::shared_ptr<HeartRateLight> getHeartRateLight() const { return mHeartRateLight; }
+
   private:
     fingerprint_device_t* openFingerprintHal(const char* class_name, const char* module_id);
     std::vector<SensorLocation> getSensorLocations();
@@ -44,6 +48,7 @@ class Fingerprint : public BnFingerprint {
     fingerprint_device_t* mDevice;
     UdfpsHandlerFactory* mUdfpsHandlerFactory;
     UdfpsHandler* mUdfpsHandler;
+    std::shared_ptr<HeartRateLight> mHeartRateLight;
 };
 
 }  // namespace aidl::android::hardware::biometrics::fingerprint

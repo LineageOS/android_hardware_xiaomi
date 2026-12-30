@@ -1,0 +1,2 @@
+allow hal_sensors_default vendor_heart_rate_light_service:service_manager find;
+binder_call(hal_sensors_default, hal_fingerprint_default)

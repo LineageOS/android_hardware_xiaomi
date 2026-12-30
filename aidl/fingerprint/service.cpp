@@ -13,6 +13,7 @@
 
 using ::aidl::android::hardware::biometrics::fingerprint::Fingerprint;
 using ::aidl::android::hardware::biometrics::fingerprint::FingerprintConfig;
+using ::aidl::android::hardware::biometrics::fingerprint::HeartRateLight;
 
 int main() {
     ABinderProcess_setThreadPoolMaxThreadCount(0);
@@ -26,6 +27,14 @@ int main() {
     binder_status_t status =
             AServiceManager_addService(fingerprint->asBinder().get(), instance.c_str());
     CHECK(status == STATUS_OK);
+
+    if (auto light = fingerprint->getHeartRateLight()) {
+        const std::string lightInstance = std::string() + HeartRateLight::descriptor + "/default";
+        status = AServiceManager_addService(light->asBinder().get(), lightInstance.c_str());
+        if (status != STATUS_OK) {
+            LOG(ERROR) << "failed to register " << lightInstance << ": " << status;
+        }
+    }
 
     ABinderProcess_joinThreadPool();
     return EXIT_FAILURE;  // should not reach

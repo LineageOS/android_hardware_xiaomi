@@ -97,6 +97,11 @@ Fingerprint::Fingerprint(std::shared_ptr<FingerprintConfig> config) : mConfig(st
                 ALOGE("Can't create UdfpsHandler");
             } else {
                 mUdfpsHandler->init(mDevice);
+                if (mUdfpsHandler->hasHeartRateLight()) {
+                    // The previous process may have died during a measurement
+                    mUdfpsHandler->setHeartRateLight(false);
+                    mHeartRateLight = SharedRefBase::make<HeartRateLight>(mUdfpsHandler);
+                }
             }
         }
     } else if (sensorTypeProp == "side") {
