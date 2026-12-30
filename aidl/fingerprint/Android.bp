@@ -5,6 +5,23 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
+aidl_interface {
+    name: "vendor.lineage.fingerprint.xiaomi",
+    vendor_available: true,
+    // Only used between processes of the vendor partition
+    unstable: true,
+    local_include_dir: "aidl",
+    srcs: ["aidl/vendor/lineage/fingerprint/xiaomi/*.aidl"],
+    backend: {
+        cpp: {
+            enabled: false,
+        },
+        java: {
+            enabled: false,
+        },
+    },
+}
+
 cc_binary {
     name: "android.hardware.biometrics.fingerprint-service.xiaomi",
     defaults: ["xiaomi_hardware_biometrics_config_default"],
@@ -15,6 +32,7 @@ cc_binary {
         "CancellationSignal.cpp",
         "Fingerprint.cpp",
         "FingerprintConfig.cpp",
+        "HeartRateLight.cpp",
         "LockoutTracker.cpp",
         "Session.cpp",
         "service.cpp",
@@ -34,6 +52,7 @@ cc_binary {
         "android.hardware.biometrics.common.config",
         "android.hardware.biometrics.common.thread",
         "android.hardware.biometrics.common.util",
+        "vendor.lineage.fingerprint.xiaomi-ndk",
     ],
     static_libs: [
         "libandroid.hardware.biometrics.fingerprint.Props",

@@ -1,0 +1,2 @@
+add_service(hal_fingerprint_default, vendor_heart_rate_light_service)
+binder_call(hal_fingerprint_default, hal_sensors_default)

@@ -21,13 +21,15 @@ void onClientDeath(void* cookie) {
     }
 }
 
-Session::Session(fingerprint_device_t* device, UdfpsHandler* udfpsHandler, int userId,
+Session::Session(fingerprint_device_t* device, UdfpsHandler* udfpsHandler,
+                 std::shared_ptr<HeartRateLight> heartRateLight, int userId,
                  std::shared_ptr<ISessionCallback> cb, LockoutTracker lockoutTracker)
     : mDevice(device),
       mLockoutTracker(lockoutTracker),
       mUserId(userId),
       mCb(cb),
-      mUdfpsHandler(udfpsHandler) {
+      mUdfpsHandler(udfpsHandler),
+      mHeartRateLight(std::move(heartRateLight)) {
     mDeathRecipient = AIBinder_DeathRecipient_new(onClientDeath);
 
     auto path = std::format("/data/vendor_de/{}/fpdata/", userId);
@@ -63,6 +65,7 @@ ndk::ScopedAStatus Session::enroll(const HardwareAuthToken& hat,
                                    std::shared_ptr<ICancellationSignal>* out) {
     hw_auth_token_t authToken;
     translate(hat, authToken);
+    onOperationStarted();
 #ifndef IMPL_V2
     int error = mDevice->enroll(mDevice, &authToken, mUserId, 60);
 #else
@@ -70,6 +73,7 @@ ndk::ScopedAStatus Session::enroll(const HardwareAuthToken& hat,
 #endif
     if (error) {
         ALOGE("enroll failed: %d", error);
+        onOperationFinished();
         mCb->onError(Error::UNABLE_TO_PROCESS, error);
     }
 
@@ -79,7 +83,9 @@ ndk::ScopedAStatus Session::enroll(const HardwareAuthToken& hat,
 
 ndk::ScopedAStatus Session::authenticate(int64_t operationId,
                                          std::shared_ptr<ICancellationSignal>* out) {
-    checkSensorLockout();
+    onOperationStarted();
+    // The framework considers the operation finished if this reports a lockout
+    bool isLockedOut = checkSensorLockout();
 #ifndef IMPL_V2
     int error = mDevice->authenticate(mDevice, operationId, mUserId);
 #else
@@ -88,6 +94,9 @@ ndk::ScopedAStatus Session::authenticate(int64_t operationId,
     if (error) {
         ALOGE("authenticate failed: %d", error);
         mCb->onError(Error::UNABLE_TO_PROCESS, error);
+    }
+    if (error || isLockedOut) {
+        onOperationFinished();
     }
 
     *out = SharedRefBase::make<CancellationSignal>(this);
@@ -236,6 +245,7 @@ ndk::ScopedAStatus Session::cancel() {
     int ret = mDevice->cancel(mDevice);
 
     if (ret == 0) {
+        onOperationFinished();
         mCb->onError(Error::CANCELED, 0 /* vendorCode */);
         return ndk::ScopedAStatus::ok();
     }
@@ -245,6 +255,7 @@ ndk::ScopedAStatus Session::cancel() {
 
 ndk::ScopedAStatus Session::close() {
     mClosed = true;
+    onOperationFinished();
     mCb->onSessionClosed();
     AIBinder_DeathRecipient_delete(mDeathRecipient);
     return ndk::ScopedAStatus::ok();
@@ -320,6 +331,18 @@ AcquiredInfo Session::VendorAcquiredFilter(int32_t info, int32_t* vendorCode) {
     return AcquiredInfo::UNKNOWN;
 }
 
+void Session::onOperationStarted() {
+    if (mHeartRateLight) {
+        mHeartRateLight->onOperationStarted();
+    }
+}
+
+void Session::onOperationFinished() {
+    if (mHeartRateLight) {
+        mHeartRateLight->onOperationFinished();
+    }
+}
+
 bool Session::checkSensorLockout() {
     LockoutTracker::LockoutMode lockoutMode = mLockoutTracker.getMode();
     if (lockoutMode == LockoutTracker::LockoutMode::kPermanent) {
@@ -367,6 +390,7 @@ void Session::notify(const fingerprint_msg_t* msg) {
             int32_t vendorCode = 0;
             Error result = VendorErrorFilter(msg->data.error, &vendorCode);
             ALOGD("onError(%hhd, %d)", result, vendorCode);
+            onOperationFinished();
             mCb->onError(result, vendorCode);
         } break;
         case FINGERPRINT_ACQUIRED: {
@@ -392,6 +416,9 @@ void Session::notify(const fingerprint_msg_t* msg) {
             ALOGD("onEnrollResult(fid=%d, rem=%d)", msg->data.enroll.finger.fid,
                   msg->data.enroll.samples_remaining);
 #endif
+            if (msg->data.enroll.samples_remaining == 0) {
+                onOperationFinished();
+            }
             mCb->onEnrollmentProgress(msg->data.enroll.finger.fid,
                                       msg->data.enroll.samples_remaining);
 
@@ -430,6 +457,7 @@ void Session::notify(const fingerprint_msg_t* msg) {
                 if (mUdfpsHandler) {
                     mUdfpsHandler->onAuthenticationSucceeded();
                 }
+                onOperationFinished();
                 mCb->onAuthenticationSucceeded(msg->data.authenticated.finger.fid, authToken);
                 mLockoutTracker.reset(true);
             } else {
@@ -438,7 +466,9 @@ void Session::notify(const fingerprint_msg_t* msg) {
                 }
                 mCb->onAuthenticationFailed();
                 mLockoutTracker.addFailedAttempt();
-                checkSensorLockout();
+                if (checkSensorLockout()) {
+                    onOperationFinished();
+                }
             }
         } break;
         case FINGERPRINT_TEMPLATE_ENUMERATING: {

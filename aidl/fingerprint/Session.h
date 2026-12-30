@@ -18,6 +18,7 @@
 #include "fingerprint-v2.h"
 #endif
 
+#include "HeartRateLight.h"
 #include "LockoutTracker.h"
 #include "UdfpsHandler.h"
 
@@ -32,7 +33,8 @@ void onClientDeath(void* cookie);
 
 class Session : public BnSession {
   public:
-    Session(fingerprint_device_t* device, UdfpsHandler* udfpsHandler, int userId,
+    Session(fingerprint_device_t* device, UdfpsHandler* udfpsHandler,
+            std::shared_ptr<HeartRateLight> heartRateLight, int userId,
             std::shared_ptr<ISessionCallback> cb, LockoutTracker lockoutTracker);
     ndk::ScopedAStatus generateChallenge() override;
     ndk::ScopedAStatus revokeChallenge(int64_t challenge) override;
@@ -78,6 +80,9 @@ class Session : public BnSession {
     static Error VendorErrorFilter(int32_t error, int32_t* vendorCode);
     static AcquiredInfo VendorAcquiredFilter(int32_t info, int32_t* vendorCode);
 
+    void onOperationStarted();
+    void onOperationFinished();
+
     bool checkSensorLockout();
     void clearLockout(bool clearAttemptCounter);
     void startLockoutTimer(int64_t timeout);
@@ -99,6 +104,7 @@ class Session : public BnSession {
     AIBinder_DeathRecipient* mDeathRecipient;
 
     UdfpsHandler* mUdfpsHandler;
+    std::shared_ptr<HeartRateLight> mHeartRateLight;
 };
 
 }  // namespace aidl::android::hardware::biometrics::fingerprint

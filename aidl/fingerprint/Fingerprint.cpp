@@ -97,6 +97,11 @@ Fingerprint::Fingerprint(std::shared_ptr<FingerprintConfig> config) : mConfig(st
                 ALOGE("Can't create UdfpsHandler");
             } else {
                 mUdfpsHandler->init(mDevice);
+                if (mUdfpsHandler->hasHeartRateLight()) {
+                    // The previous process may have died during a measurement
+                    mUdfpsHandler->setHeartRateLight(false);
+                    mHeartRateLight = SharedRefBase::make<HeartRateLight>(mUdfpsHandler);
+                }
             }
         }
     } else if (sensorTypeProp == "side") {
@@ -244,7 +249,8 @@ ndk::ScopedAStatus Fingerprint::createSession(int32_t /*sensorId*/, int32_t user
                                               std::shared_ptr<ISession>* out) {
     CHECK(mSession == nullptr || mSession->isClosed()) << "Open session already exists!";
 
-    mSession = SharedRefBase::make<Session>(mDevice, mUdfpsHandler, userId, cb, mLockoutTracker);
+    mSession = SharedRefBase::make<Session>(mDevice, mUdfpsHandler, mHeartRateLight, userId, cb,
+                                            mLockoutTracker);
     *out = mSession;
 
     mSession->linkToDeath(cb->asBinder().get());
