@@ -36,6 +36,8 @@ using ::android::hardware::sensors::V2_1::Event;
 using ::android::hardware::sensors::V2_1::implementation::IHalProxyCallback;
 using ::android::hardware::sensors::V2_1::implementation::ISensorsSubHal;
 
+class HeartRateMonitor;
+
 class SensorsSubHal : public ISensorsSubHal, public ISensorsEventCallback {
   public:
     SensorsSubHal();
@@ -70,16 +72,19 @@ class SensorsSubHal : public ISensorsSubHal, public ISensorsEventCallback {
     void postEvents(const std::vector<Event>& events, bool wakeup) override;
 
   protected:
-    template <class SensorType>
-    void AddSensor() {
-        std::shared_ptr<SensorType> sensor =
-                std::make_shared<SensorType>(mNextHandle++ /* sensorHandle */, this /* callback */);
+    template <class SensorType, class... Args>
+    void AddSensor(Args... args) {
+        std::shared_ptr<SensorType> sensor = std::make_shared<SensorType>(
+                mNextHandle++ /* sensorHandle */, this /* callback */, args...);
         mSensors[sensor->getSensorInfo().sensorHandle] = sensor;
     }
 
     std::map<int32_t, std::shared_ptr<Sensor>> mSensors;
 
     sp<IHalProxyCallback> mCallback;
+
+    // Has to be destroyed first since it sends events to the sensors
+    std::shared_ptr<HeartRateMonitor> mHeartRateMonitor;
 
   private:
     OperationMode mCurrentOperationMode = OperationMode::NORMAL;

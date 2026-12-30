@@ -20,6 +20,9 @@
 #include <cutils/properties.h>
 #include <log/log.h>
 
+#include "HeartRateHardware.h"
+#include "HeartRateSensor.h"
+
 using ::android::hardware::sensors::V2_1::implementation::ISensorsSubHal;
 using ::android::hardware::sensors::V2_1::subhal::implementation::SensorsSubHal;
 
@@ -42,6 +45,12 @@ SensorsSubHal::SensorsSubHal() : mCallback(nullptr), mNextHandle(1) {
     }
     if (property_get_bool("ro.vendor.sensors.xiaomi.udfps", false)) {
         AddSensor<UdfpsSensor>();
+    }
+    if (property_get_bool("ro.vendor.sensors.xiaomi.heart_rate", false)) {
+        mHeartRateMonitor = std::make_shared<HeartRateMonitor>(
+                createHeartRateDetector(), createFingerprintLight(), createFingerprintTouch());
+        AddSensor<HeartRateSensor>(mHeartRateMonitor.get());
+        AddSensor<HeartRateProgressSensor>(mHeartRateMonitor.get());
     }
 }
 
