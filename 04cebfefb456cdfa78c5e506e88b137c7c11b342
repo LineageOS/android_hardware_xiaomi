@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3771147a_9f508e07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24442
+      },
+      "writtenOn": "2026-12-30T03:04:24Z",
+      "side": 1,
+      "message": "There is a V1 actually. Xiaomi didn\u0027t bothered to stick with proper AIDL versioning on this interface.\n\nThe V2 displayfeature_aidl from A14 is actually V1.\nThe V2 displayfeature_aidl from A15 is the true V2.\nAnd V2 displayfeature_aidl from A17 is actually V3.",
+      "revId": "04cebfefb456cdfa78c5e506e88b137c7c11b342",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
