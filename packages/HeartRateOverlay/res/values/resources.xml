@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Dims the app behind the heart rate overlay, in both light and dark theme -->
+    <color name="scrim">#D9000000</color>
+    <color name="ring_track">#3DFFFFFF</color>
+
+    <!-- Between the fingerprint sensor, which lights up, and the ring -->
+    <dimen name="ring_gap">6dp</dimen>
+    <dimen name="ring_width">6dp</dimen>
+    <!-- How far the pulsing halo extends around the ring -->
+    <dimen name="halo_width">24dp</dimen>
+    <!-- Between the fingerprint sensor and the card, so that the hand doesn't cover it -->
+    <dimen name="card_clearance">120dp</dimen>
+    <dimen name="card_margin">16dp</dimen>
+    <dimen name="card_max_width">360dp</dimen>
+    <dimen name="wave_height">72dp</dimen>
+    <dimen name="wave_line_width">3dp</dimen>
+    <!-- Size of the target in the demo if there is no fingerprint sensor under the display -->
+    <dimen name="fallback_radius">32dp</dimen>
+</resources>

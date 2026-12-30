@@ -1,0 +1,48 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "HeartRateOverlay",
+    srcs: ["src/**/*.kt"],
+
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+
+    libs: ["SystemUIPluginLib"],
+    static_libs: ["kotlinx_coroutines_android"],
+
+    jarjar_rules: "jarjar-rules.txt",
+
+    optimize: {
+        optimize: true,
+        proguard_flags_files: ["proguard.flags"],
+        shrink_resources: true,
+    },
+}
+
+android_test {
+    name: "HeartRateOverlayTests",
+    manifest: "tests/AndroidManifest.xml",
+    package_name: "org.lineageos.heartrate.overlay.tests",
+    instrumentation_target_package: "org.lineageos.heartrate.overlay.tests",
+    // The app is shrunk, so the tests bring its code along
+    srcs: [
+        "src/**/*.kt",
+        "tests/src/**/*.kt",
+    ],
+
+    certificate: "platform",
+    platform_apis: true,
+
+    libs: ["SystemUIPluginLib"],
+    static_libs: [
+        "androidx.test.ext.junit",
+        "androidx.test.runner",
+        "kotlinx_coroutines_android",
+        "kotlinx_coroutines_test",
+        "truth",
+    ],
+}

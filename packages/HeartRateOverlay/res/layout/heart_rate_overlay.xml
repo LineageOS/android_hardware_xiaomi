@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<org.lineageos.heartrate.overlay.HeartRateOverlayView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/scrim">
+
+    <LinearLayout
+        android:id="@+id/heart_rate_card"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/card_background"
+        android:clickable="true"
+        android:focusable="false"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/heart_rate_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault"
+            android:textColor="@*android:color/materialColorOnSurface"
+            android:textFontWeight="500"
+            android:textSize="24sp" />
+
+        <org.lineageos.heartrate.overlay.PulseWaveView
+            android:id="@+id/heart_rate_wave"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/wave_height"
+            android:layout_marginTop="16dp"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/heart_rate_message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_horizontal"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault"
+            android:textColor="@*android:color/materialColorOnSurfaceVariant"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/heart_rate_cancel"
+            style="@android:style/Widget.DeviceDefault.Button.Borderless.Colored"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:text="@android:string/cancel"
+            android:textColor="@*android:color/materialColorPrimary" />
+    </LinearLayout>
+
+    <org.lineageos.heartrate.overlay.HeartRateTargetView
+        android:id="@+id/heart_rate_target"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/target_description" />
+</org.lineageos.heartrate.overlay.HeartRateOverlayView>
