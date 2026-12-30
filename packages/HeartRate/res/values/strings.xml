@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Heart rate</string>
+    <string name="bpm_unit">bpm</string>
+    <string name="bpm_description">%1$d beats per minute</string>
+    <string name="measured_at">Measured %1$s</string>
+
+    <string name="measure">Measure</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save to Health Connect</string>
+    <string name="open_settings">Open app settings</string>
+    <string name="open_health_connect">Open Health Connect</string>
+
+    <string name="status_ready">Tap Measure, then hold a finger on the fingerprint sensor.</string>
+    <string name="status_waiting">Place a finger on the fingerprint sensor and hold it still.</string>
+    <string name="status_measuring">Measuring. Keep your finger still.</string>
+    <string name="status_lifted">The finger was lifted too early. Place it on the fingerprint sensor to try again.</string>
+    <string name="status_unclear">Couldn\'t get a clear reading. Lift your finger, then place it on the fingerprint sensor to try again.</string>
+    <string name="status_done">Measurement complete.</string>
+    <string name="status_done_description">Measurement complete. %1$d beats per minute.</string>
+    <string name="status_saving">Saving\u2026</string>
+    <string name="status_saved">Saved to Health Connect.</string>
+
+    <string name="error_no_sensor">This device doesn\'t have a heart rate sensor.</string>
+    <string name="error_sensor">Couldn\'t start the heart rate sensor. Try again later.</string>
+    <string name="error_timeout">The measurement timed out. Tap Measure to try again.</string>
+    <string name="error_save">Couldn\'t save to Health Connect. Try again later.</string>
+    <string name="error_no_health_connect">Health Connect isn\'t available.</string>
+    <string name="error_measure_permission">Reading the heart rate sensor needs permission to read your heart rate. If you aren\'t asked again, allow it in the app settings.</string>
+    <string name="error_save_permission">Saving needs permission to write your heart rate to Health Connect. If you aren\'t asked again, allow it in the app settings.</string>
+
+    <string name="disclaimer">This is not a medical device. The result is an estimate and must not be used for diagnosis or treatment.</string>
+
+    <string name="privacy_title">How your data is used</string>
+    <string name="privacy_back">Back</string>
+    <string name="privacy_measure">Your heart rate is measured on this device, only after you tap Measure. This needs permission to read your heart rate. The app doesn\'t read any data from Health Connect.</string>
+    <string name="privacy_save">A result is saved only when you tap Save to Health Connect. This needs permission to write your heart rate. The app keeps no history, so a result that isn\'t saved is discarded.</string>
+    <string name="privacy_share">Your data is never sent anywhere. The app has no internet access.</string>
+    <string name="privacy_control">You can delete saved results, see which apps can read them and remove permissions in Health Connect at any time.</string>
+</resources>
