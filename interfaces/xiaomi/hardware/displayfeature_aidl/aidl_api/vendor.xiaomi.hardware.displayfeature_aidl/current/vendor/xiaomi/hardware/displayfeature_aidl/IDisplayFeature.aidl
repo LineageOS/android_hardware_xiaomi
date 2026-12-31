@@ -31,4 +31,6 @@ interface IDisplayFeature {
   void sendRefreshCommand();
   void setFeature(in int displayId, in int caseId, in int modeId, in int cookie);
   void setFunction(in int displayId, in int caseId, in int modeId, in int cookie);
+  void sendGamePkgName(in int displayId, in int mode, in int state, in String packageName);
+  void unregisterCallback(in int displayId, in vendor.xiaomi.hardware.displayfeature_aidl.IDisplayFeatureCallback callback);
 }
