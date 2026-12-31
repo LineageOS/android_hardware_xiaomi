@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d31e70e5_8ad06b23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 34737
+      },
+      "writtenOn": "2026-12-31T12:48:49Z",
+      "side": 1,
+      "message": "https://review.lineageos.org/c/LineageOS/android_hardware_xiaomi/+/523635/comments/3771147a_9f508e07 based on this Xiaomi does add functions to their aidl interface, I could redo this to match V1 V2 V3",
+      "revId": "af422a93eb384b61433c1a0de90e4ca6590e675c",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
