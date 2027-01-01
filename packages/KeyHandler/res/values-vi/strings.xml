@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">Trợ lý bàn phím Xiaomi Pad</string>
+    <string name="ime_watcher_service_summary">Ánh xạ lại phím ESCAPE thành GRAVE trong khi gõ</string>
+    <string name="ime_watcher_service_description">Tự động phát hiện khi một trường nhập văn bản được chọn, giúp phím ở góc trên bên trái bàn phím Xiaomi Pad thực hiện chức năng gõ ký tự GRAVE/dấu trọng âm; trong các trường hợp khác, phím này vẫn giữ chức năng là phím ESCAPE</string>
+</resources>

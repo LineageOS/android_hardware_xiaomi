@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">כלי עזר למקלדת Xiaomi Pad</string>
+    <string name="ime_watcher_service_summary">ממפה מחדש את ESCAPE ל-GRAVE בזמן הקלדה</string>
+    <string name="ime_watcher_service_description">מזהה מתי שדה טקסט נמצא במיקוד, כדי שהמקש השמאלי העליון במקלדת Xiaomi Pad יקליד את תו הגרש ההפוך (`) בזמן הקלדה וישמש כמקש ESCAPE בכל מצב אחר</string>
+</resources>

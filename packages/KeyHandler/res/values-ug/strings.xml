@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">شياۋمى پەد ھەرپتاختا ياردەمچىسى</string>
+    <string name="ime_watcher_service_summary">خەت كىرگۈزۈۋاتقانداESCAPE نى GRAVE غا قايتا خەرىتىلەيدۇ</string>
+    <string name="ime_watcher_service_description">تېكىست دائىرە بۆلىكى فوكۇسلانغانلىقىنى بايقىغاندا، شياۋمى پەد ھەرپتاختىسىنىڭ سول ئۈستى كۇنۇپكىسى كىرگۈزۈش ھالىتىدە قوش پەش/يالاڭ پەش كىرگۈزگىلى بولىدۇ، باشقا ئەھۋالدا ESCAPE كۇنۇپكىسى سۈپىتىدە ئىشلىتىلىدۇ</string>
+</resources>

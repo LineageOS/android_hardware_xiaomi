@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">Dodatek do klawiatury Xiaomi Pad</string>
+    <string name="ime_watcher_service_summary">Podczas pisania przycisk ESCAPE jest przypisywany do klawisza GRAVE</string>
+    <string name="ime_watcher_service_description">Wykrywa, kiedy skupienie znajduje się na polu tekstowym, dzięki czemu klawisz w lewym górnym rogu klawiatury Xiaomi Pad służy do wpisywania znaku akcentu grave podczas pisania, a w pozostałych przypadkach pełni funkcję klawisza ESCAPE</string>
+</resources>

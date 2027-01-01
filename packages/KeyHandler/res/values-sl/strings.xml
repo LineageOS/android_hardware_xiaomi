@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">Pomočnik Xiaomi Pad tipkovnice</string>
+    <string name="ime_watcher_service_summary">Prerazporedi UBEŽNICO na OBRATNI OPUŠČAJ med tipkanjem</string>
+    <string name="ime_watcher_service_description">Zazna, ko je besedilno polje osredotočeno, da zgornja leva tipka Xiaomi Pad tipkovnice vtipka obratni opuščaj/znak za poudarek med tipkanjem in se obnaša kot UBEŽNICA povsod drugje</string>
+</resources>

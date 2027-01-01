@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">小米平板键盘助手</string>
+    <string name="ime_watcher_service_summary">输入时将 Esc 键重映射为重音符键（`）</string>
+    <string name="ime_watcher_service_description">检测文本框是否获得焦点，使小米平板键盘左上角按键在输入时键入重音符（`），在其他情况下作为 Esc 键使用</string>
+</resources>

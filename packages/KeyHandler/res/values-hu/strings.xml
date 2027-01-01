@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">Xiaomi Pad billentyűzet-asszisztens</string>
+    <string name="ime_watcher_service_summary">Gépelés közben lecseréli az ESC billentyűt \'fordított aposztrof\'-ra</string>
+    <string name="ime_watcher_service_description">Érzékeli, ha egy szövegmező fókuszban van: ilyenkor a Xiaomi Pad billentyűzet bal felső billentyűje gépelés közben a fordított aposztrof karaktert írja be, minden más esetben pedig ESCAPE billentyűként funkcionál.</string>
+</resources>

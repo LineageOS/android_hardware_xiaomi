@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">Assistent per al teclat de la Xiaomi Pad</string>
+    <string name="ime_watcher_service_summary">Reassigna la tecla ESCE a la tecla GREU mentre s\'escriu</string>
+    <string name="ime_watcher_service_description">Detecta quan un camp de text està seleccionat, de manera que la tecla superior esquerra del teclat del Xiaomi Pad escrigui el caràcter d\'accent greu (`), mentre que, en qualsevol altre context, actuï com la tecla ESC.</string>
+</resources>

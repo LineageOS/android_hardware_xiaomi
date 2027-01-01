@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">Помощник по клавиатуре Xiaomi Pad</string>
+    <string name="ime_watcher_service_summary">Заменяет ESCAPE на гравис/тильду (`) при наборе текста</string>
+    <string name="ime_watcher_service_description">Определяет, когда курсор находится в текстовом поле, чтобы верхняя левая клавиша клавиатуры Xiaomi Pad вводила символ грависа/тильды (`) при наборе текста и работала как ESCAPE во всех остальных случаях</string>
+</resources>

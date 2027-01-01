@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">Cúntóir Méarchláir Xiaomi Pad</string>
+    <string name="ime_watcher_service_summary">Athshannann ESCAPE go GRAVE le linn clóscríofa</string>
+    <string name="ime_watcher_service_description">Braitheann sé cathain a bhíonn réimse téacs dírithe ionas go gclóscríobhann eochair uachtarach chlé Mhéarchlár Xiaomi Pad an carachtar tromchúiseach/aicsint agus é ag clóscríobh agus go bhfeidhmíonn sé mar ESCAPE i ngach áit eile</string>
+</resources>

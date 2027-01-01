@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">Xiaomi Pad Klaviatura köməkçisi</string>
+    <string name="ime_watcher_service_summary">Yazarkən \"ESCAPE\"i \"GRAVE\"ə yönləndirir</string>
+    <string name="ime_watcher_service_description">Mətn xanasına fokuslanıldığını aşkarlayır. Beləliklə Xiaomi Pad Klaviaturasının sol üst düyməsi, yazı yazarkən grave/accent xarakterini yazır və digər hallarda isə ESCAPE kimi davranır</string>
+</resources>

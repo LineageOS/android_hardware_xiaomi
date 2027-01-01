@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">Ajuda do Teclado Xiaomi Pad</string>
+    <string name="ime_watcher_service_summary">Remapeia ESCAPE para GRAVE enquanto escreve</string>
+    <string name="ime_watcher_service_description">Deteta quando um campo de texto está focado para que as teclas superior esquerdas do Teclado Xiaomi Pad introduzam o caractere de grave/acento durante a introdução e aja como ESCAPE em todos os outros lugares</string>
+</resources>

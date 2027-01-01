@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">Xiaomi Pad キーボードヘルパー</string>
+    <string name="ime_watcher_service_summary">入力中は ESCAPE キーを GRAVE キーに割り当て変更する</string>
+    <string name="ime_watcher_service_description">テキストフィールドにフォーカスが当たっていることを検知し、Xiaomi Pad キーボードの左上のキーが入力中にはグレイブ・アクセントの入力、それ以外の場面では ESCAPE キーとして機能するようにします</string>
+</resources>

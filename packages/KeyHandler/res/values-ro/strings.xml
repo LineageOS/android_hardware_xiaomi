@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">Ajutor pentru tastatura Xiaomi Pad</string>
+    <string name="ime_watcher_service_summary">Remapare ESCAPE la GRAVE în timpul tastării</string>
+    <string name="ime_watcher_service_description">Detectează atunci când un câmp de text este focalizat astfel încât tasta din stânga sus a tastaturii Xiaomi Pad să tasteze grave/caracterul accent în timp ce se tastează și acționează ca ESCAPE oriunde altundeva</string>
+</resources>

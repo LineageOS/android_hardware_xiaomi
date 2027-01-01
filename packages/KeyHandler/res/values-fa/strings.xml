@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="ime_watcher_service_label">دستیار صفحه‌کلید شیائومی پد</string>
+    <string name="ime_watcher_service_summary">در حین تایپ، کلید ESCAPE را به GRAVE تغییر می‌دهد</string>
+    <string name="ime_watcher_service_description">تشخیص می‌دهد که چه زمانی یک فیلد متنی در حالت فوکوس قرار دارد، بنابراین کلید سمت چپ بالای کیبورد پد شیائومی هنگام تایپ، کاراکتر تاکید/تأکید را تایپ می‌کند و در هر جای دیگر به عنوان ESCAPE عمل می‌کند.</string>
+</resources>
