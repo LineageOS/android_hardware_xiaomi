@@ -1,0 +1,22 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Classes in srcs replace the throwing placeholders of the same name from the stub.
+java_library {
+    name: "androidx.camera.extensions.impl.xiaomi",
+    installable: true,
+    platform_apis: true,
+    system_ext_specific: true,
+    srcs: ["src/**/*.java"],
+    static_libs: ["androidx.camera.extensions.stub"],
+    required: ["androidx.camera.extensions.impl.xiaomi.xml"],
+}
+
+prebuilt_etc {
+    name: "androidx.camera.extensions.impl.xiaomi.xml",
+    src: "androidx.camera.extensions.impl.xiaomi.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}
